@@ -1,0 +1,79 @@
+🎨 Frontend (Visitor Side)
+
+Elegant fonts, festive red-gold wedding theme, smooth animations.
+
+Responsive, mobile-first design.
+
+Banner/Poster Section:
+
+Photographer can upload a promotional banner/poster (offers, packages, etc.).
+
+Business name displayed clearly: SD CREATION.
+
+Two main buttons:
+
+Book Now → Opens WhatsApp chat with pre-filled message:
+"Hi SD Creation, I saw your website and I am very much interested in your photography."
+
+Contact Now → Also links directly to WhatsApp.
+
+WhatsApp numbers: 8509969881 / 8013607920.
+
+Gallery Section (Category-Wise):
+
+Categories: Pre-Wedding, Wedding, Reception, Haldi, Mehendi, Other.
+
+Photos hosted on Cloudinary.
+
+Automatic image optimization & lazy loading.
+
+Clicking a photo opens a lightbox carousel → user can navigate next/previous photos.
+
+SEO friendly: meta tags, schema markup, and optimized performance.
+
+English only (no Bengali text).
+
+🛠 Admin Panel (Photographer Side)
+
+Secure login using Supabase Auth (email + password).
+
+After login, admin can:
+
+Upload new photos (goes to Cloudinary).
+
+Delete photos (removes from Cloudinary + updates Supabase metadata).
+
+Manage gallery metadata (title, tags, categories).
+
+Upload/update banner/poster.
+
+Clean, minimal, and mobile-friendly dashboard.
+
+⚙️ Backend / APIs
+
+Next.js API routes (deployed on Vercel).
+
+Photo upload/delete via Supabase service role key (server-only).
+
+Frontend uses only Supabase anon key (safe read-only).
+
+Role-based access → Only authenticated admin can add/delete.
+
+📦 Tech Stack
+
+Next.js + TailwindCSS + Framer Motion → frontend & animations.
+
+Cloudinary → photo hosting & optimization.
+
+Supabase → authentication + metadata database.
+
+Vercel → hosting.
+
+👉 Final Deliverables:
+✔ Elegant wedding website (red-gold theme, festive look).
+✔ Category-wise photo gallery.
+✔ Lightbox carousel with next/previous navigation.
+✔ Banner/poster section to showcase offers.
+✔ WhatsApp Book Now & Contact Now buttons with pre-filled text.
+✔ Mobile-first, SEO-optimized, fast-loading website.
+✔ Secure admin panel for photographer (photos + poster management).
