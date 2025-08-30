@@ -48,6 +48,16 @@ export default function Admin() {
     enabled: isAuthenticated,
   });
 
+  const { data: statistics } = useQuery<{
+    visitors: { total: number; today: number; thisWeek: number; thisMonth: number };
+    photos: number;
+    offers: number;
+    banners: number;
+  }>({
+    queryKey: ["/api/admin/statistics"],
+    enabled: isAuthenticated,
+  });
+
   // Delete mutations
   const deletePhotoMutation = useMutation({
     mutationFn: async (photoId: number) => {
@@ -212,7 +222,7 @@ export default function Admin() {
             </div>
             <div className="flex items-center gap-4">
               <span className="text-muted-foreground">
-                {user?.firstName || user?.email || "Admin User"}
+                {(user as any)?.firstName || (user as any)?.email || "Admin User"}
               </span>
               <Button
                 variant="outline"
@@ -379,7 +389,45 @@ export default function Admin() {
               <Card>
                 <CardContent className="p-6 text-center">
                   <div className="text-2xl font-bold text-primary">
-                    {photos?.length || 0}
+                    {statistics?.visitors.total || 0}
+                  </div>
+                  <div className="text-muted-foreground">Total Visitors</div>
+                </CardContent>
+              </Card>
+              
+              <Card>
+                <CardContent className="p-6 text-center">
+                  <div className="text-2xl font-bold text-accent">
+                    {statistics?.visitors.today || 0}
+                  </div>
+                  <div className="text-muted-foreground">Today's Visitors</div>
+                </CardContent>
+              </Card>
+              
+              <Card>
+                <CardContent className="p-6 text-center">
+                  <div className="text-2xl font-bold text-secondary">
+                    {statistics?.visitors.thisWeek || 0}
+                  </div>
+                  <div className="text-muted-foreground">This Week</div>
+                </CardContent>
+              </Card>
+              
+              <Card>
+                <CardContent className="p-6 text-center">
+                  <div className="text-2xl font-bold text-primary">
+                    {statistics?.visitors.thisMonth || 0}
+                  </div>
+                  <div className="text-muted-foreground">This Month</div>
+                </CardContent>
+              </Card>
+            </div>
+
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-6">
+              <Card>
+                <CardContent className="p-6 text-center">
+                  <div className="text-2xl font-bold text-primary">
+                    {statistics?.photos || 0}
                   </div>
                   <div className="text-muted-foreground">Total Photos</div>
                 </CardContent>
@@ -395,7 +443,7 @@ export default function Admin() {
               <Card>
                 <CardContent className="p-6 text-center">
                   <div className="text-2xl font-bold text-accent">
-                    {offers?.filter(o => o.isActive === 'true').length || 0}
+                    {statistics?.offers || 0}
                   </div>
                   <div className="text-muted-foreground">Active Offers</div>
                 </CardContent>
@@ -404,7 +452,7 @@ export default function Admin() {
               <Card>
                 <CardContent className="p-6 text-center">
                   <div className="text-2xl font-bold text-primary">
-                    {banners?.length || 0}
+                    {statistics?.banners || 0}
                   </div>
                   <div className="text-muted-foreground">Banners</div>
                 </CardContent>

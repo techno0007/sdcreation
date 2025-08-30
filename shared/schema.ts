@@ -75,6 +75,15 @@ export const offerCards = pgTable("offer_cards", {
   updatedAt: timestamp("updated_at").defaultNow(),
 });
 
+// Page visits tracking table
+export const pageVisits = pgTable("page_visits", {
+  id: serial("id").primaryKey(),
+  ipAddress: varchar("ip_address"),
+  userAgent: text("user_agent"),
+  page: varchar("page").notNull(),
+  timestamp: timestamp("timestamp").defaultNow(),
+});
+
 // Insert schemas
 export const insertPhotoSchema = createInsertSchema(photos).omit({
   id: true,
@@ -94,6 +103,11 @@ export const insertOfferCardSchema = createInsertSchema(offerCards).omit({
   updatedAt: true,
 });
 
+export const insertPageVisitSchema = createInsertSchema(pageVisits).omit({
+  id: true,
+  timestamp: true,
+});
+
 // Types
 export type UpsertUser = typeof users.$inferInsert;
 export type User = typeof users.$inferSelect;
@@ -103,3 +117,5 @@ export type InsertBanner = z.infer<typeof insertBannerSchema>;
 export type Banner = typeof banners.$inferSelect;
 export type InsertOfferCard = z.infer<typeof insertOfferCardSchema>;
 export type OfferCard = typeof offerCards.$inferSelect;
+export type InsertPageVisit = z.infer<typeof insertPageVisitSchema>;
+export type PageVisit = typeof pageVisits.$inferSelect;

@@ -3,6 +3,7 @@ import {
   photos,
   banners,
   offerCards,
+  pageVisits,
   type User,
   type UpsertUser,
   type Photo,
@@ -11,9 +12,11 @@ import {
   type InsertBanner,
   type OfferCard,
   type InsertOfferCard,
+  type PageVisit,
+  type InsertPageVisit,
 } from "@shared/schema";
 import { db } from "./db";
-import { eq, desc } from "drizzle-orm";
+import { eq, desc, sql } from "drizzle-orm";
 
 export interface IStorage {
   // User operations (required for Replit Auth)
@@ -38,6 +41,11 @@ export interface IStorage {
   createOfferCard(offerCard: InsertOfferCard): Promise<OfferCard>;
   updateOfferCard(id: number, offerCard: Partial<InsertOfferCard>): Promise<OfferCard>;
   deleteOfferCard(id: number): Promise<void>;
+  
+  // Page visit operations
+  createPageVisit(visit: InsertPageVisit): Promise<PageVisit>;
+  getPageVisitCount(): Promise<number>;
+  getVisitStatistics(): Promise<{ total: number; today: number; thisWeek: number; thisMonth: number }>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -133,6 +141,38 @@ export class DatabaseStorage implements IStorage {
 
   async deleteOfferCard(id: number): Promise<void> {
     await db.delete(offerCards).where(eq(offerCards.id, id));
+  }
+
+  // Page visit operations
+  async createPageVisit(visit: InsertPageVisit): Promise<PageVisit> {
+    const [newVisit] = await db.insert(pageVisits).values(visit).returning();
+    return newVisit;
+  }
+
+  async getPageVisitCount(): Promise<number> {
+    const result = await db.select({ count: sql<number>`count(*)` }).from(pageVisits);
+    return result[0]?.count || 0;
+  }
+
+  async getVisitStatistics(): Promise<{ total: number; today: number; thisWeek: number; thisMonth: number }> {
+    const now = new Date();
+    const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const thisWeek = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+    const thisMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+
+    const [totalResult, todayResult, weekResult, monthResult] = await Promise.all([
+      db.select({ count: sql<number>`count(*)` }).from(pageVisits),
+      db.select({ count: sql<number>`count(*)` }).from(pageVisits).where(sql`timestamp >= ${today}`),
+      db.select({ count: sql<number>`count(*)` }).from(pageVisits).where(sql`timestamp >= ${thisWeek}`),
+      db.select({ count: sql<number>`count(*)` }).from(pageVisits).where(sql`timestamp >= ${thisMonth}`)
+    ]);
+
+    return {
+      total: totalResult[0]?.count || 0,
+      today: todayResult[0]?.count || 0,
+      thisWeek: weekResult[0]?.count || 0,
+      thisMonth: monthResult[0]?.count || 0,
+    };
   }
 }
 

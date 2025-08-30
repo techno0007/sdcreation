@@ -2,12 +2,26 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { setupAuth, isAuthenticated } from "./replitAuth";
-import { insertPhotoSchema, insertBannerSchema, insertOfferCardSchema } from "@shared/schema";
+import { insertPhotoSchema, insertBannerSchema, insertOfferCardSchema, insertPageVisitSchema } from "@shared/schema";
 import { z } from "zod";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // Auth middleware
   await setupAuth(app);
+
+  // Visitor tracking middleware
+  app.use((req, res, next) => {
+    // Track page visits for public pages
+    if (req.method === 'GET' && !req.path.startsWith('/api/admin')) {
+      const ipAddress = req.ip || req.connection.remoteAddress || 'unknown';
+      const userAgent = req.headers['user-agent'] || 'unknown';
+      const page = req.path;
+      
+      // Don't await to avoid slowing down responses
+      storage.createPageVisit({ ipAddress, userAgent, page }).catch(console.error);
+    }
+    next();
+  });
 
   // Auth routes
   app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
@@ -196,6 +210,26 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error("Error fetching admin offers:", error);
       res.status(500).json({ message: "Failed to fetch offers" });
+    }
+  });
+
+  // Statistics endpoint for admin
+  app.get('/api/admin/statistics', isAuthenticated, async (req, res) => {
+    try {
+      const visitStats = await storage.getVisitStatistics();
+      const totalPhotos = await storage.getPhotos();
+      const totalOffers = await storage.getOfferCards();
+      const totalBanners = await storage.getBanners();
+      
+      res.json({
+        visitors: visitStats,
+        photos: totalPhotos.length,
+        offers: totalOffers.filter(o => o.isActive === 'true').length,
+        banners: totalBanners.length,
+      });
+    } catch (error) {
+      console.error("Error fetching statistics:", error);
+      res.status(500).json({ message: "Failed to fetch statistics" });
     }
   });
 
