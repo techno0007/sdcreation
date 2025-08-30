@@ -1,18 +1,22 @@
 import { useEffect } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { apiRequest } from "@/lib/queryClient";
+import { isUnauthorizedError } from "@/lib/authUtils";
 import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import PhotoUpload from "@/components/PhotoUpload";
 import BannerUpload from "@/components/BannerUpload";
-import { Camera, Image, BarChart3, LogOut, Settings } from "lucide-react";
+import OfferCardUpload from "@/components/OfferCardUpload";
+import { Camera, Image, BarChart3, LogOut, Settings, Trash2 } from "lucide-react";
 import type { Photo, Banner, OfferCard } from "@shared/schema";
 
 export default function Admin() {
   const { toast } = useToast();
   const { isAuthenticated, isLoading, user } = useAuth();
+  const queryClient = useQueryClient();
 
   // Redirect to login if not authenticated
   useEffect(() => {
@@ -43,6 +47,125 @@ export default function Admin() {
     queryKey: ["/api/admin/offers"],
     enabled: isAuthenticated,
   });
+
+  // Delete mutations
+  const deletePhotoMutation = useMutation({
+    mutationFn: async (photoId: number) => {
+      const response = await apiRequest("DELETE", `/api/admin/photos/${photoId}`);
+      return response.json();
+    },
+    onSuccess: () => {
+      toast({
+        title: "Success",
+        description: "Photo deleted successfully!",
+      });
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/photos"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/photos"] });
+    },
+    onError: (error) => {
+      if (isUnauthorizedError(error)) {
+        toast({
+          title: "Unauthorized",
+          description: "You are logged out. Logging in again...",
+          variant: "destructive",
+        });
+        setTimeout(() => {
+          window.location.href = "/api/login";
+        }, 500);
+        return;
+      }
+      toast({
+        title: "Error",
+        description: "Failed to delete photo. Please try again.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const deleteBannerMutation = useMutation({
+    mutationFn: async (bannerId: number) => {
+      const response = await apiRequest("DELETE", `/api/admin/banners/${bannerId}`);
+      return response.json();
+    },
+    onSuccess: () => {
+      toast({
+        title: "Success",
+        description: "Banner deleted successfully!",
+      });
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/banners"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/banners/active"] });
+    },
+    onError: (error) => {
+      if (isUnauthorizedError(error)) {
+        toast({
+          title: "Unauthorized",
+          description: "You are logged out. Logging in again...",
+          variant: "destructive",
+        });
+        setTimeout(() => {
+          window.location.href = "/api/login";
+        }, 500);
+        return;
+      }
+      toast({
+        title: "Error",
+        description: "Failed to delete banner. Please try again.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  const deleteOfferMutation = useMutation({
+    mutationFn: async (offerId: number) => {
+      const response = await apiRequest("DELETE", `/api/admin/offers/${offerId}`);
+      return response.json();
+    },
+    onSuccess: () => {
+      toast({
+        title: "Success",
+        description: "Offer card deleted successfully!",
+      });
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/offers"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/offers"] });
+    },
+    onError: (error) => {
+      if (isUnauthorizedError(error)) {
+        toast({
+          title: "Unauthorized",
+          description: "You are logged out. Logging in again...",
+          variant: "destructive",
+        });
+        setTimeout(() => {
+          window.location.href = "/api/login";
+        }, 500);
+        return;
+      }
+      toast({
+        title: "Error",
+        description: "Failed to delete offer card. Please try again.",
+        variant: "destructive",
+      });
+    },
+  });
+
+  // Delete handlers
+  const deletePhoto = (photoId: number) => {
+    if (confirm("Are you sure you want to delete this photo?")) {
+      deletePhotoMutation.mutate(photoId);
+    }
+  };
+
+  const deleteBanner = (bannerId: number) => {
+    if (confirm("Are you sure you want to delete this banner?")) {
+      deleteBannerMutation.mutate(bannerId);
+    }
+  };
+
+  const deleteOffer = (offerId: number) => {
+    if (confirm("Are you sure you want to delete this offer card?")) {
+      deleteOfferMutation.mutate(offerId);
+    }
+  };
 
   if (isLoading) {
     return (
@@ -135,7 +258,7 @@ export default function Admin() {
                 {photos && photos.length > 0 ? (
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                     {photos.map((photo) => (
-                      <div key={photo.id} className="border rounded-lg p-4">
+                      <div key={photo.id} className="border rounded-lg p-4 relative group">
                         <img
                           src={photo.thumbnailUrl || photo.cloudinaryUrl}
                           alt={photo.title}
@@ -143,6 +266,15 @@ export default function Admin() {
                         />
                         <h4 className="font-medium truncate">{photo.title}</h4>
                         <p className="text-sm text-muted-foreground">{photo.category}</p>
+                        <Button
+                          variant="destructive"
+                          size="sm"
+                          className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity"
+                          onClick={() => deletePhoto(photo.id)}
+                          data-testid={`button-delete-photo-${photo.id}`}
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </Button>
                       </div>
                     ))}
                   </div>
@@ -162,19 +294,28 @@ export default function Admin() {
                 {banners && banners.length > 0 ? (
                   <div className="space-y-4">
                     {banners.map((banner) => (
-                      <div key={banner.id} className="border rounded-lg p-4 flex gap-4">
+                      <div key={banner.id} className="border rounded-lg p-4 flex gap-4 relative group">
                         <img
                           src={banner.cloudinaryUrl}
                           alt={banner.title}
                           className="w-24 h-16 object-cover rounded"
                         />
-                        <div>
+                        <div className="flex-1">
                           <h4 className="font-medium">{banner.title}</h4>
                           <p className="text-sm text-muted-foreground">{banner.description}</p>
                           <p className="text-xs text-muted-foreground">
                             Active: {banner.isActive === 'true' ? 'Yes' : 'No'}
                           </p>
                         </div>
+                        <Button
+                          variant="destructive"
+                          size="sm"
+                          className="opacity-0 group-hover:opacity-100 transition-opacity"
+                          onClick={() => deleteBanner(banner.id)}
+                          data-testid={`button-delete-banner-${banner.id}`}
+                        >
+                          <Trash2 className="h-4 w-4" />
+                        </Button>
                       </div>
                     ))}
                   </div>
@@ -186,13 +327,15 @@ export default function Admin() {
           </TabsContent>
 
           <TabsContent value="offers" className="space-y-6">
+            <OfferCardUpload />
+            
             <Card>
               <CardContent className="p-6">
                 <h3 className="text-lg font-semibold mb-4">Manage Offer Cards</h3>
                 {offers && offers.length > 0 ? (
                   <div className="space-y-4">
                     {offers.map((offer) => (
-                      <div key={offer.id} className="border rounded-lg p-4">
+                      <div key={offer.id} className="border rounded-lg p-4 relative group">
                         <div className="flex gap-4">
                           {offer.cloudinaryUrl && (
                             <img
@@ -201,13 +344,25 @@ export default function Admin() {
                               className="w-24 h-16 object-cover rounded"
                             />
                           )}
-                          <div>
+                          <div className="flex-1">
                             <h4 className="font-medium">{offer.title}</h4>
                             <p className="text-sm text-muted-foreground">{offer.description}</p>
                             {offer.price && (
                               <p className="text-primary font-semibold">{offer.price}</p>
                             )}
+                            <p className="text-xs text-muted-foreground mt-1">
+                              Status: {offer.isActive === 'true' ? 'Active' : 'Inactive'}
+                            </p>
                           </div>
+                          <Button
+                            variant="destructive"
+                            size="sm"
+                            className="opacity-0 group-hover:opacity-100 transition-opacity"
+                            onClick={() => deleteOffer(offer.id)}
+                            data-testid={`button-delete-offer-${offer.id}`}
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </Button>
                         </div>
                       </div>
                     ))}
