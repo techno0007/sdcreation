@@ -25,4 +25,6 @@ services:
       - key: CLOUDINARY_API_SECRET
         sync: false
       - key: SESSION_SECRET
-        sync: false 
+        sync: false
+    healthCheckPath: /
+    autoDeploy: true 
