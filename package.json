@@ -14,7 +14,9 @@
     "render:create": "node create-service.js",
     "render:user": "node get-user-info.js",
     "render:list": "node list-services.js",
-    "render:create-sd": "node create-sdcreation-service.js"
+    "render:create-sd": "node create-sdcreation-service.js",
+    "render:setup": "node setup-deployment.js",
+    "render:direct": "node direct-deploy.js"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",
