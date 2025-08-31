@@ -62,7 +62,7 @@ export default function Footer() {
             Made with <Heart className="h-4 w-4 text-red-400" /> for capturing beautiful moments
           </p>
           <p className="text-primary-foreground/60 text-xs mt-2">
-            © 2024 SD Creation. All rights reserved.
+            © 2025 SD Creation. All rights reserved. | Developed by DDKTECH (WhatsApp: 8820746227)
           </p>
         </div>
       </div>

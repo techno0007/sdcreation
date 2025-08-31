@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import type { Photo } from "@shared/schema";
 
 interface LightboxProps {
-  photos: (Photo | { id: number; title: string; category: string; cloudinaryUrl: string; thumbnailUrl?: string })[];
+  photos: (Photo | { id: number; title: string; category: string; cloudinary_url: string; thumbnail_url?: string })[];
   isOpen: boolean;
   onClose: () => void;
   currentIndex: number;
@@ -115,7 +115,7 @@ export default function Lightbox({ photos, isOpen, onClose, currentIndex, onInde
           transition={{ duration: 0.3 }}
         >
           <img 
-            src={currentPhoto.cloudinaryUrl} 
+            src={currentPhoto.cloudinary_url} 
             alt={currentPhoto.title}
             className="max-w-full max-h-full object-contain"
             data-testid="lightbox-image"

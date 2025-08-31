@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useState } from "react";
 import { useAuth } from "@/hooks/useAuth";
 import { useToast } from "@/hooks/use-toast";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -12,27 +12,21 @@ import BannerUpload from "@/components/BannerUpload";
 import OfferCardUpload from "@/components/OfferCardUpload";
 import { Camera, Image, BarChart3, LogOut, Settings, Trash2 } from "lucide-react";
 import type { Photo, Banner, OfferCard } from "@shared/schema";
+import AdminLogin from "@/components/AdminLogin";
+import { supabase } from "@/lib/supabaseClient";
+import { optimizeThumbnailUrl } from "@/lib/cloudinaryUtils";
 
 export default function Admin() {
   const { toast } = useToast();
-  const { isAuthenticated, isLoading, user } = useAuth();
+  const { isAuthenticated, isLoading, user, logout } = useAuth();
   const queryClient = useQueryClient();
+  const [showChangePassword, setShowChangePassword] = useState(false);
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [isChangingPassword, setIsChangingPassword] = useState(false);
 
-  // Redirect to login if not authenticated
-  useEffect(() => {
-    if (!isLoading && !isAuthenticated) {
-      toast({
-        title: "Unauthorized",
-        description: "You are logged out. Logging in again...",
-        variant: "destructive",
-      });
-      setTimeout(() => {
-        window.location.href = "/api/login";
-      }, 500);
-      return;
-    }
-  }, [isAuthenticated, isLoading, toast]);
-
+  // All hooks must be called before any conditional returns
   const { data: photos } = useQuery<Photo[]>({
     queryKey: ["/api/admin/photos"],
     enabled: isAuthenticated,
@@ -58,7 +52,7 @@ export default function Admin() {
     enabled: isAuthenticated,
   });
 
-  // Delete mutations
+  // All mutation hooks must also be called before any conditional returns
   const deletePhotoMutation = useMutation({
     mutationFn: async (photoId: number) => {
       const response = await apiRequest("DELETE", `/api/admin/photos/${photoId}`);
@@ -158,6 +152,106 @@ export default function Admin() {
     },
   });
 
+  const handleLogout = async () => {
+    try {
+      await logout();
+      toast({
+        title: "Logged out",
+        description: "You have been logged out successfully",
+      });
+      // Redirect to main page after logout
+      window.location.href = "/";
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Failed to logout. Please try again.",
+        variant: "destructive",
+      });
+    }
+  };
+
+  const handleChangePassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    if (newPassword !== confirmPassword) {
+      toast({
+        title: "Error",
+        description: "New passwords do not match",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    if (newPassword.length < 6) {
+      toast({
+        title: "Error",
+        description: "Password must be at least 6 characters long",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    setIsChangingPassword(true);
+    
+    try {
+      const { error } = await supabase.auth.updateUser({
+        password: newPassword
+      });
+
+      if (error) throw error;
+
+      toast({
+        title: "Success",
+        description: "Password changed successfully",
+      });
+      
+      // Reset form and close modal
+      setCurrentPassword("");
+      setNewPassword("");
+      setConfirmPassword("");
+      setShowChangePassword(false);
+    } catch (error: any) {
+      toast({
+        title: "Error",
+        description: error.message || "Failed to change password",
+        variant: "destructive",
+      });
+    } finally {
+      setIsChangingPassword(false);
+    }
+  };
+
+  const handleEditPhoto = (photo: Photo) => {
+    // TODO: Implement photo editing modal
+    toast({
+      title: "Info",
+      description: "Photo editing feature coming soon!",
+    });
+  };
+
+  const handleDeletePhoto = async (photoId: number) => {
+    try {
+      await apiRequest("DELETE", `/api/admin/photos/${photoId}`);
+      toast({
+        title: "Success",
+        description: "Photo deleted successfully!",
+      });
+      queryClient.invalidateQueries({ queryKey: ["/api/admin/photos"] });
+      queryClient.invalidateQueries({ queryKey: ["/api/photos"] });
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Failed to delete photo. Please try again.",
+        variant: "destructive",
+      });
+    }
+  };
+
+  // Show login if not authenticated
+  if (!isAuthenticated) {
+    return <AdminLogin />;
+  }
+
   // Delete handlers
   const deletePhoto = (photoId: number) => {
     if (confirm("Are you sure you want to delete this photo?")) {
@@ -227,7 +321,16 @@ export default function Admin() {
               <Button
                 variant="outline"
                 size="sm"
-                onClick={() => window.location.href = "/api/logout"}
+                onClick={() => setShowChangePassword(true)}
+                data-testid="button-change-password"
+              >
+                <Settings className="h-4 w-4 mr-2" />
+                Change Password
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
+                onClick={handleLogout}
                 data-testid="button-logout"
               >
                 <LogOut className="h-4 w-4 mr-2" />
@@ -270,21 +373,29 @@ export default function Admin() {
                     {photos.map((photo) => (
                       <div key={photo.id} className="border rounded-lg p-4 relative group">
                         <img
-                          src={photo.thumbnailUrl || photo.cloudinaryUrl}
+                          src={optimizeThumbnailUrl(photo.thumbnail_url || photo.cloudinary_url)}
                           alt={photo.title}
-                          className="w-full h-32 object-cover rounded mb-2"
+                          className="w-24 h-16 object-cover rounded"
                         />
                         <h4 className="font-medium truncate">{photo.title}</h4>
                         <p className="text-sm text-muted-foreground">{photo.category}</p>
-                        <Button
-                          variant="destructive"
-                          size="sm"
-                          className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity"
-                          onClick={() => deletePhoto(photo.id)}
-                          data-testid={`button-delete-photo-${photo.id}`}
-                        >
-                          <Trash2 className="h-4 w-4" />
-                        </Button>
+                        <div className="absolute top-2 right-2 opacity-0 group-hover:opacity-100 transition-opacity flex gap-1">
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            onClick={() => handleEditPhoto(photo)}
+                            className="bg-white/90 hover:bg-white"
+                          >
+                            <Settings className="h-4 w-4" />
+                          </Button>
+                          <Button
+                            variant="destructive"
+                            size="sm"
+                            onClick={() => handleDeletePhoto(photo.id)}
+                          >
+                            <Trash2 className="h-4 w-4" />
+                          </Button>
+                        </div>
                       </div>
                     ))}
                   </div>
@@ -306,7 +417,7 @@ export default function Admin() {
                     {banners.map((banner) => (
                       <div key={banner.id} className="border rounded-lg p-4 flex gap-4 relative group">
                         <img
-                          src={banner.cloudinaryUrl}
+                          src={optimizeThumbnailUrl(banner.image_url)}
                           alt={banner.title}
                           className="w-24 h-16 object-cover rounded"
                         />
@@ -314,7 +425,7 @@ export default function Admin() {
                           <h4 className="font-medium">{banner.title}</h4>
                           <p className="text-sm text-muted-foreground">{banner.description}</p>
                           <p className="text-xs text-muted-foreground">
-                            Active: {banner.isActive === 'true' ? 'Yes' : 'No'}
+                            Active: {banner.is_active ? 'Yes' : 'No'}
                           </p>
                         </div>
                         <Button
@@ -345,36 +456,42 @@ export default function Admin() {
                 {offers && offers.length > 0 ? (
                   <div className="space-y-4">
                     {offers.map((offer) => (
-                      <div key={offer.id} className="border rounded-lg p-4 relative group">
-                        <div className="flex gap-4">
-                          {offer.cloudinaryUrl && (
-                            <img
-                              src={offer.cloudinaryUrl}
-                              alt={offer.title}
-                              className="w-24 h-16 object-cover rounded"
-                            />
-                          )}
-                          <div className="flex-1">
-                            <h4 className="font-medium">{offer.title}</h4>
-                            <p className="text-sm text-muted-foreground">{offer.description}</p>
-                            {offer.price && (
-                              <p className="text-primary font-semibold">{offer.price}</p>
+                                              <div key={offer.id} className="border rounded-lg overflow-hidden relative group">
+                          <div className="relative">
+                            {offer.image_url && (
+                              <img
+                                src={optimizeThumbnailUrl(offer.image_url)}
+                                alt={offer.title}
+                                className="w-full h-48 object-cover"
+                              />
                             )}
-                            <p className="text-xs text-muted-foreground mt-1">
-                              Status: {offer.isActive === 'true' ? 'Active' : 'Inactive'}
-                            </p>
+                            <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                            <div className="absolute bottom-0 left-0 right-0 p-4 text-white">
+                              <h4 className="font-bold text-lg mb-1">{offer.title}</h4>
+                              {offer.description && (
+                                <p className="text-white/90 text-sm mb-2">{offer.description}</p>
+                              )}
+                              <div className="flex items-center justify-between">
+                                <span className={`text-xs px-2 py-1 rounded-full ${
+                                  offer.is_active 
+                                    ? 'bg-green-500/20 text-green-300' 
+                                    : 'bg-red-500/20 text-red-300'
+                                }`}>
+                                  {offer.is_active ? 'Active' : 'Inactive'}
+                                </span>
+                                <Button
+                                  variant="destructive"
+                                  size="sm"
+                                  className="opacity-0 group-hover:opacity-100 transition-opacity"
+                                  onClick={() => deleteOffer(offer.id)}
+                                  data-testid={`button-delete-offer-${offer.id}`}
+                                >
+                                  <Trash2 className="h-4 w-4" />
+                                </Button>
+                              </div>
+                            </div>
                           </div>
-                          <Button
-                            variant="destructive"
-                            size="sm"
-                            className="opacity-0 group-hover:opacity-100 transition-opacity"
-                            onClick={() => deleteOffer(offer.id)}
-                            data-testid={`button-delete-offer-${offer.id}`}
-                          >
-                            <Trash2 className="h-4 w-4" />
-                          </Button>
                         </div>
-                      </div>
                     ))}
                   </div>
                 ) : (
@@ -461,6 +578,79 @@ export default function Admin() {
           </TabsContent>
         </Tabs>
       </div>
+
+      {/* Change Password Modal */}
+      {showChangePassword && (
+        <div 
+          className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50"
+          onClick={() => {
+            setShowChangePassword(false);
+            setCurrentPassword("");
+            setNewPassword("");
+            setConfirmPassword("");
+          }}
+        >
+          <div 
+            className="bg-white rounded-lg p-6 w-full max-w-md"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h3 className="text-lg font-semibold mb-4">Change Password</h3>
+            <form onSubmit={handleChangePassword} className="space-y-4">
+              <div>
+                <label className="block text-sm font-medium mb-2">Current Password</label>
+                <input
+                  type="password"
+                  value={currentPassword}
+                  onChange={(e) => setCurrentPassword(e.target.value)}
+                  className="w-full p-2 border rounded-md"
+                  required
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium mb-2">New Password</label>
+                <input
+                  type="password"
+                  value={newPassword}
+                  onChange={(e) => setNewPassword(e.target.value)}
+                  className="w-full p-2 border rounded-md"
+                  required
+                />
+              </div>
+              <div>
+                <label className="block text-sm font-medium mb-2">Confirm New Password</label>
+                <input
+                  type="password"
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  className="w-full p-2 border rounded-md"
+                  required
+                />
+              </div>
+              <div className="flex gap-2">
+                <Button
+                  type="submit"
+                  className="flex-1"
+                  disabled={isChangingPassword}
+                >
+                  {isChangingPassword ? "Changing..." : "Change Password"}
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => {
+                    setShowChangePassword(false);
+                    setCurrentPassword("");
+                    setNewPassword("");
+                    setConfirmPassword("");
+                  }}
+                >
+                  Cancel
+                </Button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

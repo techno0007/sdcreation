@@ -3,7 +3,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { apiRequest } from "@/lib/queryClient";
+import { apiRequest, uploadFileRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { isUnauthorizedError } from "@/lib/authUtils";
 import { Card, CardContent } from "@/components/ui/card";
@@ -17,10 +17,9 @@ import { Gift, Loader2, Upload } from "lucide-react";
 const offerCardUploadSchema = z.object({
   title: z.string().min(1, "Title is required"),
   description: z.string().optional(),
-  price: z.string().optional(),
-  cloudinaryPublicId: z.string().optional(),
-  cloudinaryUrl: z.string().optional(),
-  isActive: z.string().default("true"),
+  image_url: z.string().optional(),
+  link_url: z.string().optional(),
+  is_active: z.boolean().default(true),
 });
 
 type OfferCardUploadForm = z.infer<typeof offerCardUploadSchema>;
@@ -35,10 +34,9 @@ export default function OfferCardUpload() {
     defaultValues: {
       title: "",
       description: "",
-      price: "",
-      cloudinaryPublicId: "",
-      cloudinaryUrl: "",
-      isActive: "true",
+      image_url: "",
+      link_url: "",
+      is_active: true,
     },
   });
 
@@ -79,19 +77,32 @@ export default function OfferCardUpload() {
   const handleFileUpload = async (file: File) => {
     setUploading(true);
     try {
-      // In a real implementation, you would upload to Cloudinary here
-      // For now, we'll simulate with a placeholder
-      const cloudinaryUrl = URL.createObjectURL(file);
-      const cloudinaryPublicId = `offers/${Date.now()}_${file.name}`;
+      // Create FormData for file upload
+      const formData = new FormData();
+      formData.append('file', file);
+
+      // Upload to Cloudinary via our server using uploadFileRequest
+      const response = await uploadFileRequest("POST", "/api/admin/offers/upload", formData);
+      const result = await response.json();
       
-      form.setValue("cloudinaryUrl", cloudinaryUrl);
-      form.setValue("cloudinaryPublicId", cloudinaryPublicId);
+      form.setValue("image_url", result.cloudinaryUrl);
       
       toast({
         title: "Success",
         description: "Offer image uploaded to Cloudinary!",
       });
     } catch (error) {
+      if (isUnauthorizedError(error as Error)) {
+        toast({
+          title: "Unauthorized",
+          description: "You are logged out. Logging in again...",
+          variant: "destructive",
+        });
+        setTimeout(() => {
+          window.location.href = "/api/login";
+        }, 500);
+        return;
+      }
       toast({
         title: "Error",
         description: "Failed to upload offer image to Cloudinary.",
@@ -168,12 +179,12 @@ export default function OfferCardUpload() {
             </div>
 
             <div>
-              <Label htmlFor="offer-price">Price</Label>
+              <Label htmlFor="offer-link">Link URL</Label>
               <Input
-                id="offer-price"
-                {...form.register("price")}
-                placeholder="Starting from ₹25,000"
-                data-testid="input-offer-price"
+                id="offer-link"
+                {...form.register("link_url")}
+                placeholder="https://example.com/offer"
+                data-testid="input-offer-link"
               />
             </div>
           </div>
@@ -192,8 +203,8 @@ export default function OfferCardUpload() {
           <div className="flex items-center space-x-2">
             <Switch
               id="offer-active"
-              checked={form.watch("isActive") === "true"}
-              onCheckedChange={(checked) => form.setValue("isActive", checked ? "true" : "false")}
+              checked={form.watch("is_active")}
+              onCheckedChange={(checked) => form.setValue("is_active", checked)}
               data-testid="switch-offer-active"
             />
             <Label htmlFor="offer-active">Make offer active</Label>

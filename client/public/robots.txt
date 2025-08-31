@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://sdcreation.com/sitemap.xml
+
+# Disallow admin areas
+Disallow: /admin
+Disallow: /api/admin/
+
+# Allow important pages
+Allow: /
+Allow: /gallery
+Allow: /contact 

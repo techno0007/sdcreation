@@ -1,8 +1,11 @@
 import { motion } from "framer-motion";
 import Navigation from "@/components/Navigation";
 import HeroSection from "@/components/HeroSection";
+import AboutUsSection from "@/components/AboutUsSection";
+import OurServicesSection from "@/components/OurServicesSection";
 import OffersSection from "@/components/OffersSection";
 import Gallery from "@/components/Gallery";
+import SocialMediaSection from "@/components/SocialMediaSection";
 import ContactSection from "@/components/ContactSection";
 import Footer from "@/components/Footer";
 
@@ -19,6 +22,9 @@ export default function Home() {
         <HeroSection />
         <OffersSection />
         <Gallery />
+        <AboutUsSection />
+        <OurServicesSection />
+        <SocialMediaSection />
         <ContactSection />
       </motion.main>
       

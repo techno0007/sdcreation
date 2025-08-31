@@ -1,9 +1,11 @@
-import { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import Lightbox from "./Lightbox";
 import type { Photo } from "@shared/schema";
+import { optimizeThumbnailUrl } from "@/lib/cloudinaryUtils";
 
 const categories = [
   { id: 'all', label: 'All' },
@@ -15,83 +17,70 @@ const categories = [
   { id: 'other', label: 'Other' },
 ];
 
-const defaultPhotos = [
-  {
-    id: 1,
-    title: "Pre-wedding Session",
-    category: "pre-wedding",
-    cloudinaryUrl: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-    thumbnailUrl: "https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300"
-  },
-  {
-    id: 2,
-    title: "Outdoor Pre-wedding",
-    category: "pre-wedding",
-    cloudinaryUrl: "https://images.unsplash.com/photo-1606216794074-735e91aa2c92?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-    thumbnailUrl: "https://images.unsplash.com/photo-1606216794074-735e91aa2c92?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300"
-  },
-  {
-    id: 3,
-    title: "Wedding Ceremony",
-    category: "wedding",
-    cloudinaryUrl: "https://images.unsplash.com/photo-1606800052052-a08af7148866?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-    thumbnailUrl: "https://images.unsplash.com/photo-1606800052052-a08af7148866?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300"
-  },
-  {
-    id: 4,
-    title: "Bengali Bride",
-    category: "wedding",
-    cloudinaryUrl: "https://images.unsplash.com/photo-1519741497674-611481863552?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-    thumbnailUrl: "https://images.unsplash.com/photo-1519741497674-611481863552?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300"
-  },
-  {
-    id: 5,
-    title: "Reception Venue",
-    category: "reception",
-    cloudinaryUrl: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-    thumbnailUrl: "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300"
-  },
-  {
-    id: 6,
-    title: "Haldi Ceremony",
-    category: "haldi",
-    cloudinaryUrl: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-    thumbnailUrl: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300"
-  },
-  {
-    id: 7,
-    title: "Mehendi Celebration",
-    category: "mehendi",
-    cloudinaryUrl: "https://images.unsplash.com/photo-1469371670807-013ccf25f16a?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-    thumbnailUrl: "https://images.unsplash.com/photo-1469371670807-013ccf25f16a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300"
-  },
-  {
-    id: 8,
-    title: "Candid Moments",
-    category: "other",
-    cloudinaryUrl: "https://images.unsplash.com/photo-1460978812857-470ed1c77af0?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&h=600",
-    thumbnailUrl: "https://images.unsplash.com/photo-1460978812857-470ed1c77af0?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300"
-  }
-];
+
 
 export default function Gallery() {
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [lightboxOpen, setLightboxOpen] = useState(false);
   const [lightboxIndex, setLightboxIndex] = useState(0);
+  const [currentPage, setCurrentPage] = useState(1);
+  const photosPerPage = 12;
 
-  const { data: photos } = useQuery<Photo[]>({
-    queryKey: ["/api/photos", selectedCategory],
+  const { data: photos = [], isLoading, error } = useQuery<Photo[]>({
+    queryKey: selectedCategory === 'all' ? ["/api/photos"] : ["/api/photos", selectedCategory],
+    queryFn: async () => {
+      const url = selectedCategory === 'all' 
+        ? '/api/photos' 
+        : `/api/photos/${selectedCategory}`;
+      console.log('Fetching photos from:', url);
+      const response = await fetch(url);
+      if (!response.ok) {
+        throw new Error('Failed to fetch photos');
+      }
+      const data = await response.json();
+      console.log(`Fetched ${data.length} photos for category: ${selectedCategory}`);
+      return data;
+    },
   });
 
-  const displayPhotos = photos && photos.length > 0 ? photos : defaultPhotos;
-
   const filteredPhotos = selectedCategory === 'all' 
-    ? displayPhotos 
-    : displayPhotos.filter(photo => photo.category === selectedCategory);
+    ? photos 
+    : photos.filter((photo: Photo) => photo.category === selectedCategory);
+
+  // Reset to first page when category changes
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [selectedCategory]);
+
+  // Calculate pagination
+  const totalPages = Math.ceil(filteredPhotos.length / photosPerPage);
+  const startIndex = (currentPage - 1) * photosPerPage;
+  const endIndex = startIndex + photosPerPage;
+  const currentPhotos = filteredPhotos.slice(startIndex, endIndex);
 
   const openLightbox = (index: number) => {
-    setLightboxIndex(index);
+    setLightboxIndex(startIndex + index);
     setLightboxOpen(true);
+  };
+
+  const goToPage = (page: number) => {
+    setCurrentPage(page);
+    // Smooth scroll to top of gallery
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const goToPreviousPage = () => {
+    if (currentPage > 1) {
+      setCurrentPage(currentPage - 1);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
+
+  const goToNextPage = () => {
+    if (currentPage < totalPages) {
+      setCurrentPage(currentPage + 1);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   };
 
   return (
@@ -129,13 +118,29 @@ export default function Gallery() {
           </div>
         </motion.div>
 
+        {/* Loading State */}
+        {isLoading && (
+          <div className="text-center py-12">
+            <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-primary mx-auto mb-4"></div>
+            <p className="text-muted-foreground">Loading photos...</p>
+          </div>
+        )}
+
+        {/* Error State */}
+        {error && (
+          <div className="text-center py-12">
+            <p className="text-destructive">Error loading photos. Please try again.</p>
+          </div>
+        )}
+
         {/* Photo Grid */}
-        <motion.div 
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
-          layout
-        >
-          <AnimatePresence>
-            {filteredPhotos.map((photo, index) => (
+        {!isLoading && !error && (
+          <motion.div 
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
+            layout
+          >
+            <AnimatePresence>
+              {currentPhotos.map((photo: Photo, index: number) => (
               <motion.div
                 key={photo.id}
                 className="cursor-pointer overflow-hidden rounded-lg shadow-lg bg-card"
@@ -148,7 +153,7 @@ export default function Gallery() {
                 data-testid={`gallery-item-${photo.id}`}
               >
                 <img 
-                  src={photo.thumbnailUrl || photo.cloudinaryUrl} 
+                  src={optimizeThumbnailUrl(photo.thumbnail_url || photo.cloudinary_url)} 
                   alt={photo.title}
                   className="w-full h-64 object-cover gallery-image"
                   loading="lazy"
@@ -157,8 +162,57 @@ export default function Gallery() {
             ))}
           </AnimatePresence>
         </motion.div>
+        )}
 
-        {filteredPhotos.length === 0 && (
+        {/* Pagination Controls */}
+        {!isLoading && !error && totalPages > 1 && (
+          <div className="flex flex-col sm:flex-row justify-center items-center gap-4 mt-8">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={goToPreviousPage}
+              disabled={currentPage === 1}
+              className="flex items-center gap-1"
+            >
+              <ChevronLeft className="h-4 w-4" />
+              <span className="hidden sm:inline">Previous</span>
+            </Button>
+            
+            <div className="flex gap-1 flex-wrap justify-center">
+              {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+                <Button
+                  key={page}
+                  variant={currentPage === page ? "default" : "outline"}
+                  size="sm"
+                  onClick={() => goToPage(page)}
+                  className="w-10 h-10 p-0"
+                >
+                  {page}
+                </Button>
+              ))}
+            </div>
+            
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={goToNextPage}
+              disabled={currentPage === totalPages}
+              className="flex items-center gap-1"
+            >
+              <span className="hidden sm:inline">Next</span>
+              <ChevronRight className="h-4 w-4" />
+            </Button>
+          </div>
+        )}
+
+        {/* Page Info */}
+        {!isLoading && !error && filteredPhotos.length > 0 && (
+          <div className="text-center mt-4 text-sm text-muted-foreground">
+            Showing {startIndex + 1}-{Math.min(endIndex, filteredPhotos.length)} of {filteredPhotos.length} photos
+          </div>
+        )}
+
+        {!isLoading && !error && filteredPhotos.length === 0 && (
           <div className="text-center py-12">
             <p className="text-muted-foreground">No photos found in this category.</p>
           </div>

@@ -7,6 +7,7 @@ import {
   timestamp,
   varchar,
   serial,
+  boolean,
 } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
@@ -40,39 +41,38 @@ export const photos = pgTable("photos", {
   description: text("description"),
   category: varchar("category").notNull(), // pre-wedding, wedding, reception, haldi, mehendi, other
   tags: text("tags").array().default([]),
-  cloudinaryPublicId: text("cloudinary_public_id").notNull(),
-  cloudinaryUrl: text("cloudinary_url").notNull(),
-  thumbnailUrl: text("thumbnail_url"),
-  uploadedBy: varchar("uploaded_by").references(() => users.id),
-  createdAt: timestamp("created_at").defaultNow(),
-  updatedAt: timestamp("updated_at").defaultNow(),
+  cloudinary_url: text("cloudinary_url").notNull(),
+  cloudinary_public_id: varchar("cloudinary_public_id").notNull(),
+  thumbnail_url: text("thumbnail_url"),
+  uploaded_by: varchar("uploaded_by").references(() => users.id),
+  created_at: timestamp("created_at", { withTimezone: true }).defaultNow(),
+  updated_at: timestamp("updated_at", { withTimezone: true }).defaultNow(),
 });
 
 // Banners/Posters table
 export const banners = pgTable("banners", {
   id: serial("id").primaryKey(),
-  title: text("title").notNull(),
+  title: varchar("title", { length: 255 }).notNull(),
   description: text("description"),
-  cloudinaryPublicId: text("cloudinary_public_id").notNull(),
-  cloudinaryUrl: text("cloudinary_url").notNull(),
-  isActive: text("is_active").default("true"),
-  uploadedBy: varchar("uploaded_by").references(() => users.id),
-  createdAt: timestamp("created_at").defaultNow(),
-  updatedAt: timestamp("updated_at").defaultNow(),
+  image_url: text("image_url").notNull(),
+  link_url: text("link_url"),
+  is_active: boolean("is_active").default(false),
+  uploaded_by: varchar("uploaded_by").references(() => users.id),
+  created_at: timestamp("created_at", { withTimezone: true }).defaultNow(),
+  updated_at: timestamp("updated_at", { withTimezone: true }).defaultNow(),
 });
 
 // Offer cards table
-export const offerCards = pgTable("offer_cards", {
+export const offerCards = pgTable("offers", {
   id: serial("id").primaryKey(),
-  title: text("title").notNull(),
+  title: varchar("title", { length: 255 }).notNull(),
   description: text("description"),
-  price: text("price"),
-  cloudinaryPublicId: text("cloudinary_public_id"),
-  cloudinaryUrl: text("cloudinary_url"),
-  isActive: text("is_active").default("true"),
-  uploadedBy: varchar("uploaded_by").references(() => users.id),
-  createdAt: timestamp("created_at").defaultNow(),
-  updatedAt: timestamp("updated_at").defaultNow(),
+  image_url: text("image_url").notNull(),
+  link_url: text("link_url"),
+  is_active: boolean("is_active").default(false),
+  uploaded_by: varchar("uploaded_by").references(() => users.id),
+  created_at: timestamp("created_at", { withTimezone: true }).defaultNow(),
+  updated_at: timestamp("updated_at", { withTimezone: true }).defaultNow(),
 });
 
 // Page visits tracking table
@@ -87,20 +87,20 @@ export const pageVisits = pgTable("page_visits", {
 // Insert schemas
 export const insertPhotoSchema = createInsertSchema(photos).omit({
   id: true,
-  createdAt: true,
-  updatedAt: true,
+  created_at: true,
+  updated_at: true,
 });
 
 export const insertBannerSchema = createInsertSchema(banners).omit({
   id: true,
-  createdAt: true,
-  updatedAt: true,
+  created_at: true,
+  updated_at: true,
 });
 
 export const insertOfferCardSchema = createInsertSchema(offerCards).omit({
   id: true,
-  createdAt: true,
-  updatedAt: true,
+  created_at: true,
+  updated_at: true,
 });
 
 export const insertPageVisitSchema = createInsertSchema(pageVisits).omit({

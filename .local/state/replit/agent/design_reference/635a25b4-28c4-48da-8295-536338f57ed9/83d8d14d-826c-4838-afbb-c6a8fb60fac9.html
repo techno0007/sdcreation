@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SD CREATION - Premium Wedding Photography | Book Your Special Day</title>
+    <meta name="description" content="SD CREATION offers premium wedding photography services. Specializing in Pre-Wedding, Wedding, Reception, Haldi, and Mehendi photography. Book now for your special day.">
+    
+    <!-- Schema Markup for SEO -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "LocalBusiness",
+      "name": "SD CREATION",
+      "description": "Premium Wedding Photography Services",
+      "url": "https://sdcreation.com",
+      "telephone": "8509969881",
+      "priceRange": "$$",
+      "serviceType": "Wedding Photography"
+    }
+    </script>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          borderRadius: {
+            lg: "var(--radius)",
+            md: "calc(var(--radius) - 2px)",
+            sm: "calc(var(--radius) - 4px)",
+          },
+          colors: {
+            background: "var(--background)",
+            foreground: "var(--foreground)",
+            card: {
+              DEFAULT: "var(--card)",
+              foreground: "var(--card-foreground)",
+            },
+            popover: {
+              DEFAULT: "var(--popover)",
+              foreground: "var(--popover-foreground)",
+            },
+            primary: {
+              DEFAULT: "var(--primary)",
+              foreground: "var(--primary-foreground)",
+            },
+            secondary: {
+              DEFAULT: "var(--secondary)",
+              foreground: "var(--secondary-foreground)",
+            },
+            muted: {
+              DEFAULT: "var(--muted)",
+              foreground: "var(--muted-foreground)",
+            },
+            accent: {
+              DEFAULT: "var(--accent)",
+              foreground: "var(--accent-foreground)",
+            },
+            destructive: {
+              DEFAULT: "var(--destructive)",
+              foreground: "var(--destructive-foreground)",
+            },
+            border: "var(--border)",
+            input: "var(--input)",
+            ring: "var(--ring)",
+          },
+          fontFamily: {
+            sans: ["var(--font-sans)"],
+            serif: ["var(--font-serif)"],
+            mono: ["var(--font-mono)"],
+          }
+        },
+      }
+    };
+    </script>
+    
+    <style>
+      :root {
+        --background: hsl(36 33% 97%);
+        --foreground: hsl(222 47% 11%);
+        --card: hsl(0 0% 100%);
+        --card-foreground: hsl(222 47% 11%);
+        --popover: hsl(0 0% 100%);
+        --popover-foreground: hsl(222 47% 11%);
+        --primary: hsl(4 84% 45%);
+        --primary-foreground: hsl(210 40% 98%);
+        --secondary: hsl(38 92% 50%);
+        --secondary-foreground: hsl(222 47% 11%);
+        --muted: hsl(36 33% 94%);
+        --muted-foreground: hsl(215 20% 45%);
+        --accent: hsl(43 74% 66%);
+        --accent-foreground: hsl(222 47% 11%);
+        --destructive: hsl(0 84% 60%);
+        --destructive-foreground: hsl(210 40% 98%);
+        --border: hsl(36 45% 87%);
+        --input: hsl(36 45% 87%);
+        --ring: hsl(4 84% 45%);
+        --radius: 0.75rem;
+        --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+        --font-serif: "Playfair Display", ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+      }
+      
+      .font-serif { font-family: var(--font-serif); }
+      .font-sans { font-family: var(--font-sans); }
+      
+      /* Custom animations */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      
+      @keyframes scaleIn {
+        from {
+          opacity: 0;
+          transform: scale(0.9);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+      
+      .animate-fadeInUp {
+        animation: fadeInUp 0.6s ease-out forwards;
+      }
+      
+      .animate-scaleIn {
+        animation: scaleIn 0.4s ease-out forwards;
+      }
+      
+      /* Lightbox styles */
+      .lightbox {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.9);
+        z-index: 1000;
+      }
+      
+      .lightbox.active {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      
+      .lightbox img {
+        max-width: 90%;
+        max-height: 90%;
+        object-fit: contain;
+      }
+      
+      .lightbox-nav {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(255, 255, 255, 0.1);
+        border: none;
+        color: white;
+        font-size: 2rem;
+        padding: 1rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+      
+      .lightbox-nav:hover {
+        background: rgba(255, 255, 255, 0.2);
+      }
+      
+      .lightbox-prev {
+        left: 2rem;
+      }
+      
+      .lightbox-next {
+        right: 2rem;
+      }
+      
+      .lightbox-close {
+        position: absolute;
+        top: 2rem;
+        right: 2rem;
+        background: none;
+        border: none;
+        color: white;
+        font-size: 2rem;
+        cursor: pointer;
+      }
+      
+      /* Gallery hover effects */
+      .gallery-item {
+        position: relative;
+        overflow: hidden;
+        border-radius: 0.75rem;
+        cursor: pointer;
+        transition: all 0.3s ease;
+      }
+      
+      .gallery-item:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      }
+      
+      .gallery-item::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(45deg, rgba(220, 38, 38, 0.8), rgba(245, 158, 11, 0.8));
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+      
+      .gallery-item:hover::after {
+        opacity: 0.7;
+      }
+      
+      .gallery-item .overlay-content {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        color: white;
+        text-align: center;
+        z-index: 2;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+      
+      .gallery-item:hover .overlay-content {
+        opacity: 1;
+      }
+    </style>
+</head>
+<body class="bg-background text-foreground font-sans">
+    <!-- Navigation -->
+    <nav class="bg-card border-b border-border sticky top-0 z-50 backdrop-blur-sm">
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex justify-between items-center">
+                <div class="text-2xl font-serif font-bold text-primary">SD CREATION</div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-foreground hover:text-primary transition-colors">Home</a>
+                    <a href="#gallery" class="text-foreground hover:text-primary transition-colors">Gallery</a>
+                    <a href="#contact" class="text-foreground hover:text-primary transition-colors">Contact</a>
+                </div>
+                <button class="md:hidden text-foreground">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+        <!-- Background with promotional banner/poster area -->
+        <!-- Elegant wedding venue with golden lighting and red rose decorations -->
+        <div class="absolute inset-0 z-0">
+            <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=2070&q=80" 
+                 alt="Elegant wedding venue background" 
+                 class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-r from-black/50 via-black/30 to-black/50"></div>
+        </div>
+        
+        <!-- Hero Content -->
+        <div class="relative z-10 text-center px-4 animate-fadeInUp">
+            <!-- Business Name -->
+            <h1 class="text-5xl md:text-7xl font-serif font-bold text-white mb-6">
+                <span class="text-primary">SD</span> 
+                <span class="text-secondary">CREATION</span>
+            </h1>
+            
+            <p class="text-xl md:text-2xl text-white/90 mb-8 max-w-2xl mx-auto font-light">
+                Capturing Your Most Precious Moments with Elegance and Artistry
+            </p>
+            
+            <div class="text-white/80 mb-12">
+                <p class="text-lg mb-2">Premium Wedding Photography Services</p>
+                <p class="text-base">Creating Timeless Memories for Your Special Day</p>
+            </div>
+            
+            <!-- CTA Buttons -->
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <a href="https://wa.me/8509969881?text=Hi%20SD%20Creation,%20I%20saw%20your%20website%20and%20I%20am%20very%20much%20interested%20in%20your%20photography." 
+                   target="_blank" 
+                   class="bg-primary hover:bg-primary/90 text-white px-8 py-4 rounded-lg font-semibold text-lg transition-all duration-300 transform hover:scale-105 flex items-center gap-3 shadow-lg">
+                    <i class="fab fa-whatsapp text-xl"></i>
+                    Book Now
+                </a>
+                <a href="https://wa.me/8013607920?text=Hi%20SD%20Creation,%20I%20saw%20your%20website%20and%20I%20am%20very%20much%20interested%20in%20your%20photography." 
+                   target="_blank" 
+                   class="bg-secondary hover:bg-secondary/90 text-white px-8 py-4 rounded-lg font-semibold text-lg transition-all duration-300 transform hover:scale-105 flex items-center gap-3 shadow-lg">
+                    <i class="fab fa-whatsapp text-xl"></i>
+                    Contact Now
+                </a>
+            </div>
+            
+            <div class="mt-8 text-white/70 text-sm">
+                <p>📱 8509969881 | 8013607920</p>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 text-white animate-bounce">
+            <i class="fas fa-chevron-down text-2xl"></i>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="py-20 bg-muted">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto text-center">
+                <h2 class="text-4xl md:text-5xl font-serif font-bold text-foreground mb-8 animate-fadeInUp">
+                    Our Photography Services
+                </h2>
+                <p class="text-lg text-muted-foreground mb-12 leading-relaxed animate-fadeInUp">
+                    At SD CREATION, we specialize in capturing the essence of your special moments. 
+                    From intimate pre-wedding shoots to grand wedding celebrations, we create visual 
+                    stories that you'll treasure forever.
+                </p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="bg-card p-6 rounded-xl shadow-lg animate-scaleIn">
+                        <div class="text-4xl text-primary mb-4">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">Pre-Wedding</h3>
+                        <p class="text-muted-foreground">Romantic sessions that capture your love story before the big day.</p>
+                    </div>
+                    
+                    <div class="bg-card p-6 rounded-xl shadow-lg animate-scaleIn">
+                        <div class="text-4xl text-secondary mb-4">
+                            <i class="fas fa-rings-wedding"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">Wedding Day</h3>
+                        <p class="text-muted-foreground">Complete coverage of your wedding ceremony with artistic flair.</p>
+                    </div>
+                    
+                    <div class="bg-card p-6 rounded-xl shadow-lg animate-scaleIn">
+                        <div class="text-4xl text-accent mb-4">
+                            <i class="fas fa-glass-cheers"></i>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-3">Reception</h3>
+                        <p class="text-muted-foreground">Celebrating your union with family and friends in style.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-20 bg-background">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl md:text-5xl font-serif font-bold text-foreground mb-6">
+                    Our Portfolio
+                </h2>
+                <p class="text-lg text-muted-foreground max-w-2xl mx-auto">
+                    Explore our collection of beautiful moments captured with passion and precision
+                </p>
+            </div>
+            
+            <!-- Category Filter -->
+            <div class="flex flex-wrap justify-center gap-4 mb-12">
+                <button class="category-btn active bg-primary text-white px-6 py-3 rounded-full font-medium transition-all" data-category="all">
+                    All Photos
+                </button>
+                <button class="category-btn bg-muted hover:bg-secondary hover:text-white px-6 py-3 rounded-full font-medium transition-all" data-category="pre-wedding">
+                    Pre-Wedding
+                </button>
+                <button class="category-btn bg-muted hover:bg-secondary hover:text-white px-6 py-3 rounded-full font-medium transition-all" data-category="wedding">
+                    Wedding
+                </button>
+                <button class="category-btn bg-muted hover:bg-secondary hover:text-white px-6 py-3 rounded-full font-medium transition-all" data-category="reception">
+                    Reception
+                </button>
+                <button class="category-btn bg-muted hover:bg-secondary hover:text-white px-6 py-3 rounded-full font-medium transition-all" data-category="haldi">
+                    Haldi
+                </button>
+                <button class="category-btn bg-muted hover:bg-secondary hover:text-white px-6 py-3 rounded-full font-medium transition-all" data-category="mehendi">
+                    Mehendi
+                </button>
+                <button class="category-btn bg-muted hover:bg-secondary hover:text-white px-6 py-3 rounded-full font-medium transition-all" data-category="other">
+                    Other
+                </button>
+            </div>
+            
+            <!-- Gallery Grid -->
+            <div id="gallery-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Pre-Wedding Photos -->
+                <!-- Beautiful couple in traditional Indian attire during pre-wedding shoot -->
+                <div class="gallery-item pre-wedding" data-category="pre-wedding">
+                    <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" 
+                         alt="Pre-wedding couple portrait" 
+                         class="w-full h-80 object-cover" 
+                         loading="lazy" />
+                    <div class="overlay-content">
+                        <i class="fas fa-search-plus text-3xl mb-2"></i>
+                        <p class="text-lg font-semibold">Pre-Wedding Shoot</p>
+                    </div>
+                </div>
+                
+                <!-- Romantic couple holding hands during golden hour pre-wedding photography -->
+                <div class="gallery-item pre-wedding" data-category="pre-wedding">
+                    <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" 
+                         alt="Romantic pre-wedding golden hour" 
+                         class="w-full h-80 object-cover" 
+                         loading="lazy" />
+                    <div class="overlay-content">
+                        <i class="fas fa-search-plus text-3xl mb-2"></i>
+                        <p class="text-lg font-semibold">Golden Hour Romance</p>
+                    </div>
+                </div>
+
+                <!-- Wedding Ceremony Photos -->
+                <!-- Traditional Indian wedding ceremony with bride and groom exchanging vows -->
+                <div class="gallery-item wedding" data-category="wedding">
+                    <img src="https://images.unsplash.com/photo-1606216794074-735e91aa2c92?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" 
+                         alt="Traditional wedding ceremony" 
+                         class="w-full h-80 object-cover" 
+                         loading="lazy" />
+                    <div class="overlay-content">
+                        <i class="fas fa-search-plus text-3xl mb-2"></i>
+                        <p class="text-lg font-semibold">Wedding Ceremony</p>
+                    </div>
+                </div>
+                
+                <!-- Beautiful bride in ornate red wedding lehenga with intricate jewelry -->
+                <div class="gallery-item wedding" data-category="wedding">
+                    <img src="https://pixabay.com/get/g14f6de6f2a156dbac5dc72029bd56eb8d4697d00990ecf406ae7b620992500f7f5b56b3ba4f8479f684477a49742bb07e61744c65b4ff54e4e22c60f39b41b58_1280.jpg" 
+                         alt="Bridal portrait in red lehenga" 
+                         class="w-full h-80 object-cover" 
+                         loading="lazy" />
+                    <div class="overlay-content">
+                        <i class="fas fa-search-plus text-3xl mb-2"></i>
+                        <p class="text-lg font-semibold">Bridal Portrait</p>
+                    </div>
+                </div>
+
+                <!-- Reception Photos -->
+                <!-- Elegant wedding reception venue with golden lighting and floral decorations -->
+                <div class="gallery-item reception" data-category="reception">
+                    <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" 
+                         alt="Wedding reception venue" 
+                         class="w-full h-80 object-cover" 
+                         loading="lazy" />
+                    <div class="overlay-content">
+                        <i class="fas fa-search-plus text-3xl mb-2"></i>
+                        <p class="text-lg font-semibold">Reception Venue</p>
+                    </div>
+                </div>
+                
+                <!-- Couple's first dance at their wedding reception with romantic lighting -->
+                <div class="gallery-item reception" data-category="reception">
+                    <img src="https://images.unsplash.com/photo-1469371670807-013ccf25f16a?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" 
+                         alt="First dance at reception" 
+                         class="w-full h-80 object-cover" 
+                         loading="lazy" />
+                    <div class="overlay-content">
+                        <i class="fas fa-search-plus text-3xl mb-2"></i>
+                        <p class="text-lg font-semibold">First Dance</p>
+                    </div>
+                </div>
+
+                <!-- Haldi Ceremony Photos -->
+                <!-- Traditional haldi ceremony with turmeric paste application and marigold flowers -->
+                <div class="gallery-item haldi" data-category="haldi">
+                    <img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" 
+                         alt="Haldi ceremony celebration" 
+                         class="w-full h-80 object-cover" 
+                         loading="lazy" />
+                    <div class="overlay-content">
+                        <i class="fas fa-search-plus text-3xl mb-2"></i>
+                        <p class="text-lg font-semibold">Haldi Ceremony</p>
+                    </div>
+                </div>
+
+                <!-- Mehendi Photos -->
+                <!-- Intricate henna designs being applied on bride's hands with detailed patterns -->
+                <div class="gallery-item mehendi" data-category="mehendi">
+                    <img src="https://images.unsplash.com/photo-1605792657660-596af9009e82?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=600" 
+                         alt="Mehendi henna ceremony" 
+                         class="w-full h-80 object-cover" 
+                         loading="lazy" />
+                    <div class="overlay-content">
+                        <i class="fas fa-search-plus text-3xl mb-2"></i>
+                        <p class="text-lg font-semibold">Mehendi Ceremony</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Load More Button -->
+            <div class="text-center mt-12">
+                <button class="bg-secondary hover:bg-accent text-white px-8 py-3 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105">
+                    Load More Photos
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-muted">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl md:text-5xl font-serif font-bold text-foreground mb-6">
+                        Get In Touch
+                    </h2>
+                    <p class="text-lg text-muted-foreground">
+                        Ready to book your photography session? We'd love to hear from you!
+                    </p>
+                </div>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12">
+                    <!-- Contact Info -->
+                    <div class="space-y-8">
+                        <div class="bg-card p-6 rounded-xl shadow-lg">
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="bg-primary/10 p-3 rounded-full">
+                                    <i class="fab fa-whatsapp text-2xl text-primary"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-semibold">WhatsApp</h3>
+                                    <p class="text-muted-foreground">Quick responses guaranteed</p>
+                                </div>
+                            </div>
+                            <div class="space-y-2">
+                                <a href="https://wa.me/8509969881" class="block text-primary hover:underline">
+                                    📱 8509969881
+                                </a>
+                                <a href="https://wa.me/8013607920" class="block text-primary hover:underline">
+                                    📱 8013607920
+                                </a>
+                            </div>
+                        </div>
+                        
+                        <div class="bg-card p-6 rounded-xl shadow-lg">
+                            <div class="flex items-center gap-4 mb-4">
+                                <div class="bg-secondary/10 p-3 rounded-full">
+                                    <i class="fas fa-camera text-2xl text-secondary"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-xl font-semibold">Services</h3>
+                                    <p class="text-muted-foreground">Complete wedding coverage</p>
+                                </div>
+                            </div>
+                            <ul class="space-y-2 text-muted-foreground">
+                                <li>• Pre-Wedding Photography</li>
+                                <li>• Wedding Day Coverage</li>
+                                <li>• Reception Photography</li>
+                                <li>• Haldi & Mehendi Ceremonies</li>
+                                <li>• Custom Photography Packages</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- CTA Section -->
+                    <div class="bg-gradient-to-br from-primary to-secondary p-8 rounded-xl text-white">
+                        <h3 class="text-2xl font-serif font-bold mb-4">Ready to Book?</h3>
+                        <p class="mb-6 opacity-90">
+                            Contact us now to discuss your photography needs and get a personalized quote for your special day.
+                        </p>
+                        
+                        <div class="space-y-4">
+                            <a href="https://wa.me/8509969881?text=Hi%20SD%20Creation,%20I%20saw%20your%20website%20and%20I%20am%20very%20much%20interested%20in%20your%20photography." 
+                               target="_blank" 
+                               class="block bg-white/20 hover:bg-white/30 text-center py-3 px-6 rounded-lg font-semibold transition-all duration-300">
+                                <i class="fab fa-whatsapp mr-2"></i>
+                                Message on WhatsApp
+                            </a>
+                            
+                            <div class="text-center text-white/80 text-sm">
+                                <p>Pre-filled message ready to send!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-foreground text-background py-12">
+        <div class="container mx-auto px-4">
+            <div class="text-center">
+                <div class="text-3xl font-serif font-bold text-primary mb-4">SD CREATION</div>
+                <p class="text-background/80 mb-6">Premium Wedding Photography Services</p>
+                
+                <div class="flex justify-center gap-6 mb-8">
+                    <a href="https://wa.me/8509969881" class="text-background/60 hover:text-secondary transition-colors">
+                        <i class="fab fa-whatsapp text-2xl"></i>
+                    </a>
+                    <a href="https://wa.me/8013607920" class="text-background/60 hover:text-secondary transition-colors">
+                        <i class="fas fa-phone text-2xl"></i>
+                    </a>
+                    <a href="#gallery" class="text-background/60 hover:text-secondary transition-colors">
+                        <i class="fas fa-camera text-2xl"></i>
+                    </a>
+                </div>
+                
+                <div class="border-t border-background/20 pt-6">
+                    <p class="text-background/60 text-sm">
+                        © 2024 SD CREATION. All rights reserved. | Capturing Moments, Creating Memories
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="lightbox">
+        <button class="lightbox-close" onclick="closeLightbox()">&times;</button>
+        <button class="lightbox-nav lightbox-prev" onclick="prevImage()">❮</button>
+        <img id="lightbox-img" src="" alt="Gallery image" />
+        <button class="lightbox-nav lightbox-next" onclick="nextImage()">❯</button>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        (function() {
+            // Gallery functionality
+            let currentImageIndex = 0;
+            let galleryImages = [];
+            let currentCategory = 'all';
+            
+            // Initialize gallery
+            function initGallery() {
+                // Get all gallery images
+                updateGalleryImages();
+                
+                // Add click listeners to gallery items
+                document.querySelectorAll('.gallery-item img').forEach((img, index) => {
+                    img.addEventListener('click', function() {
+                        openLightbox(index);
+                    });
+                });
+                
+                // Category filter functionality
+                document.querySelectorAll('.category-btn').forEach(btn => {
+                    btn.addEventListener('click', function() {
+                        // Remove active class from all buttons
+                        document.querySelectorAll('.category-btn').forEach(b => {
+                            b.classList.remove('active', 'bg-primary', 'text-white');
+                            b.classList.add('bg-muted');
+                        });
+                        
+                        // Add active class to clicked button
+                        this.classList.add('active', 'bg-primary', 'text-white');
+                        this.classList.remove('bg-muted');
+                        
+                        // Filter gallery
+                        currentCategory = this.dataset.category;
+                        filterGallery(currentCategory);
+                    });
+                });
+            }
+            
+            function updateGalleryImages() {
+                const visibleItems = document.querySelectorAll('.gallery-item:not(.hidden)');
+                galleryImages = Array.from(visibleItems).map(item => {
+                    const img = item.querySelector('img');
+                    return {
+                        src: img.src,
+                        alt: img.alt
+                    };
+                });
+            }
+            
+            function filterGallery(category) {
+                const galleryItems = document.querySelectorAll('.gallery-item');
+                
+                galleryItems.forEach(item => {
+                    if (category === 'all' || item.classList.contains(category)) {
+                        item.classList.remove('hidden');
+                        item.style.display = 'block';
+                    } else {
+                        item.classList.add('hidden');
+                        item.style.display = 'none';
+                    }
+                });
+                
+                updateGalleryImages();
+            }
+            
+            // Lightbox functions
+            window.openLightbox = function(index) {
+                currentImageIndex = index;
+                const lightbox = document.getElementById('lightbox');
+                const lightboxImg = document.getElementById('lightbox-img');
+                
+                lightboxImg.src = galleryImages[index].src;
+                lightboxImg.alt = galleryImages[index].alt;
+                lightbox.classList.add('active');
+                
+                // Prevent body scroll
+                document.body.style.overflow = 'hidden';
+            }
+            
+            window.closeLightbox = function() {
+                const lightbox = document.getElementById('lightbox');
+                lightbox.classList.remove('active');
+                
+                // Restore body scroll
+                document.body.style.overflow = 'auto';
+            }
+            
+            window.nextImage = function() {
+                currentImageIndex = (currentImageIndex + 1) % galleryImages.length;
+                updateLightboxImage();
+            }
+            
+            window.prevImage = function() {
+                currentImageIndex = (currentImageIndex - 1 + galleryImages.length) % galleryImages.length;
+                updateLightboxImage();
+            }
+            
+            function updateLightboxImage() {
+                const lightboxImg = document.getElementById('lightbox-img');
+                lightboxImg.src = galleryImages[currentImageIndex].src;
+                lightboxImg.alt = galleryImages[currentImageIndex].alt;
+            }
+            
+            // Keyboard navigation
+            document.addEventListener('keydown', function(e) {
+                const lightbox = document.getElementById('lightbox');
+                if (lightbox.classList.contains('active')) {
+                    if (e.key === 'Escape') {
+                        closeLightbox();
+                    } else if (e.key === 'ArrowLeft') {
+                        prevImage();
+                    } else if (e.key === 'ArrowRight') {
+                        nextImage();
+                    }
+                }
+            });
+            
+            // Close lightbox on background click
+            document.getElementById('lightbox').addEventListener('click', function(e) {
+                if (e.target === this) {
+                    closeLightbox();
+                }
+            });
+            
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+            
+            // Animation on scroll
+            function animateOnScroll() {
+                const elements = document.querySelectorAll('.animate-fadeInUp, .animate-scaleIn');
+                const windowHeight = window.innerHeight;
+                
+                elements.forEach(element => {
+                    const elementTop = element.getBoundingClientRect().top;
+                    if (elementTop < windowHeight - 100) {
+                        element.style.opacity = '1';
+                        element.style.transform = 'translateY(0)';
+                    }
+                });
+            }
+            
+            // Lazy loading for images
+            function lazyLoadImages() {
+                const images = document.querySelectorAll('img[loading="lazy"]');
+                const imageObserver = new IntersectionObserver((entries, observer) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const img = entry.target;
+                            img.src = img.src; // Trigger loading
+                            img.classList.remove('lazy');
+                            imageObserver.unobserve(img);
+                        }
+                    });
+                });
+                
+                images.forEach(img => imageObserver.observe(img));
+            }
+            
+            // Initialize everything when DOM is loaded
+            document.addEventListener('DOMContentLoaded', function() {
+                initGallery();
+                
+                // Initialize animations
+                const animatedElements = document.querySelectorAll('.animate-fadeInUp, .animate-scaleIn');
+                animatedElements.forEach(el => {
+                    el.style.opacity = '0';
+                    el.style.transform = 'translateY(30px)';
+                });
+                
+                // Trigger initial animation check
+                setTimeout(animateOnScroll, 100);
+                
+                // Initialize lazy loading
+                if ('IntersectionObserver' in window) {
+                    lazyLoadImages();
+                }
+            });
+            
+            // Listen for scroll events
+            window.addEventListener('scroll', animateOnScroll);
+            
+            // TODO: Implement admin panel functionality
+            // TODO: Integrate with Supabase for image management
+            // TODO: Add Cloudinary integration for image optimization
+            // TODO: Implement photo upload/delete functionality
+            // TODO: Add form validation and error handling
+            // TODO: Implement SEO metadata management
+            // TODO: Add analytics tracking
+        })();
+    </script>
+</body>
+</html>

@@ -1,38 +1,30 @@
 import { motion } from "framer-motion";
 import { useQuery } from "@tanstack/react-query";
 import { Card, CardContent } from "@/components/ui/card";
+import { useState } from "react";
 import type { OfferCard } from "@shared/schema";
+import OfferLightbox from "./OfferLightbox";
+import { optimizeCloudinaryUrl } from "@/lib/cloudinaryUtils";
 
 export default function OffersSection() {
   const { data: offers, isLoading } = useQuery<OfferCard[]>({
     queryKey: ["/api/offers"],
   });
 
-  const defaultOffers = [
-    {
-      id: 1,
-      title: "Complete Wedding Package",
-      description: "Pre-wedding + Wedding + Reception photography with premium editing",
-      price: "Starting from ₹25,000",
-      cloudinaryUrl: "https://images.unsplash.com/photo-1519741497674-611481863552?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400"
-    },
-    {
-      id: 2,
-      title: "Pre-Wedding Special",
-      description: "Beautiful outdoor and studio pre-wedding photography sessions",
-      price: "Starting from ₹8,000",
-      cloudinaryUrl: "https://images.unsplash.com/photo-1583939003579-730e3918a45a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400"
-    },
-    {
-      id: 3,
-      title: "Traditional Rituals",
-      description: "Haldi, Mehendi, and all Bengali wedding rituals covered",
-      price: "Starting from ₹12,000",
-      cloudinaryUrl: "https://images.unsplash.com/photo-1469371670807-013ccf25f16a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400"
-    }
-  ];
+  const [selectedOffer, setSelectedOffer] = useState<OfferCard | null>(null);
+  const [isLightboxOpen, setIsLightboxOpen] = useState(false);
 
-  const displayOffers = offers && offers.length > 0 ? offers : defaultOffers;
+  const displayOffers = (offers || []).slice(0, 3); // Limit to maximum 3 offers
+
+  const handleOfferClick = (offer: OfferCard) => {
+    setSelectedOffer(offer);
+    setIsLightboxOpen(true);
+  };
+
+  const handleCloseLightbox = () => {
+    setIsLightboxOpen(false);
+    setSelectedOffer(null);
+  };
 
   return (
     <section className="py-16 bg-muted">
@@ -50,33 +42,58 @@ export default function OffersSection() {
           <div className="w-24 h-1 bg-secondary mx-auto"></div>
         </motion.div>
         
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {displayOffers.map((offer, index) => (
-            <motion.div
-              key={offer.id}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              viewport={{ once: true }}
-            >
-              <Card className="overflow-hidden shadow-lg hover-lift">
-                <img 
-                  src={offer.cloudinaryUrl || defaultOffers[index]?.cloudinaryUrl} 
-                  alt={offer.title}
-                  className="w-full h-48 object-cover"
-                />
-                <CardContent className="p-6">
-                  <h3 className="text-xl font-semibold mb-2">{offer.title}</h3>
-                  <p className="text-muted-foreground mb-4">{offer.description}</p>
-                  {offer.price && (
-                    <div className="text-primary font-bold text-lg">{offer.price}</div>
-                  )}
-                </CardContent>
-              </Card>
-            </motion.div>
-          ))}
-        </div>
+        {displayOffers.length > 0 ? (
+          <div className={`grid gap-8 ${
+            displayOffers.length === 1 
+              ? 'justify-center max-w-md mx-auto' 
+              : displayOffers.length === 2 
+              ? 'md:grid-cols-2 max-w-4xl mx-auto' 
+              : 'md:grid-cols-2 lg:grid-cols-3'
+          }`}>
+            {displayOffers.map((offer, index) => (
+              <motion.div
+                key={offer.id}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: index * 0.1 }}
+                viewport={{ once: true }}
+                className={displayOffers.length === 1 ? 'w-full' : ''}
+              >
+                <Card 
+                  className="overflow-hidden shadow-lg hover-lift group cursor-pointer"
+                  onClick={() => handleOfferClick(offer)}
+                >
+                  <div className="relative">
+                    <img 
+                      src={offer.image_url ? optimizeCloudinaryUrl(offer.image_url, 800, 600) : ''} 
+                      alt={offer.title}
+                      className="w-full h-80 object-cover transition-transform duration-300 group-hover:scale-105"
+                      loading="lazy"
+                    />
+                    <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <div className="text-white text-lg font-semibold opacity-0 group-hover:opacity-100 transition-opacity duration-300 transform scale-90 group-hover:scale-100">
+                        Click to view →
+                      </div>
+                    </div>
+                  </div>
+                </Card>
+              </motion.div>
+            ))}
+          </div>
+        ) : (
+          <div className="text-center py-12">
+            <p className="text-muted-foreground">No offers available at the moment.</p>
+          </div>
+        )}
       </div>
+
+      {/* Offer Lightbox */}
+      <OfferLightbox
+        offer={selectedOffer}
+        isOpen={isLightboxOpen}
+        onClose={handleCloseLightbox}
+      />
     </section>
   );
 }

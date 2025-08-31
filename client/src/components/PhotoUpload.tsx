@@ -3,7 +3,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
-import { apiRequest } from "@/lib/queryClient";
+import { apiRequest, uploadFileRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { isUnauthorizedError } from "@/lib/authUtils";
 import { Card, CardContent } from "@/components/ui/card";
@@ -19,9 +19,9 @@ const photoUploadSchema = z.object({
   description: z.string().optional(),
   category: z.string().min(1, "Category is required"),
   tags: z.string().optional(),
-  cloudinaryPublicId: z.string().min(1, "Photo upload is required"),
-  cloudinaryUrl: z.string().min(1, "Photo upload is required"),
-  thumbnailUrl: z.string().optional(),
+  cloudinary_url: z.string().min(1, "Photo upload is required"),
+  cloudinary_public_id: z.string().optional(),
+  thumbnail_url: z.string().optional(),
 });
 
 type PhotoUploadForm = z.infer<typeof photoUploadSchema>;
@@ -38,9 +38,9 @@ export default function PhotoUpload() {
       description: "",
       category: "",
       tags: "",
-      cloudinaryPublicId: "",
-      cloudinaryUrl: "",
-      thumbnailUrl: "",
+      cloudinary_url: "",
+      cloudinary_public_id: "",
+      thumbnail_url: "",
     },
   });
 
@@ -84,23 +84,29 @@ export default function PhotoUpload() {
   const handleFileUpload = async (file: File) => {
     setUploading(true);
     try {
-      // In a real implementation, you would upload to Cloudinary here
-      // For now, we'll simulate with a placeholder
-      const cloudinaryUrl = URL.createObjectURL(file);
-      const cloudinaryPublicId = `photos/${Date.now()}_${file.name}`;
+      // Create FormData for server-side upload
+      const formData = new FormData();
+      formData.append('file', file);
+      formData.append('folder', 'photos'); // Organize photos in a folder
       
-      form.setValue("cloudinaryUrl", cloudinaryUrl);
-      form.setValue("cloudinaryPublicId", cloudinaryPublicId);
-      form.setValue("thumbnailUrl", cloudinaryUrl);
+      // Upload to our secure server endpoint using uploadFileRequest
+      const response = await uploadFileRequest("POST", "/api/admin/photos/upload", formData);
+      const result = await response.json();
+      
+      // Set form values with Cloudinary data
+      form.setValue("cloudinary_url", result.cloudinaryUrl);
+      form.setValue("cloudinary_public_id", result.publicId);
+      form.setValue("thumbnail_url", result.thumbnailUrl);
       
       toast({
         title: "Success",
-        description: "Photo uploaded to Cloudinary!",
+        description: "Photo uploaded to Cloudinary successfully!",
       });
     } catch (error) {
+      console.error('Upload error:', error);
       toast({
         title: "Error",
-        description: "Failed to upload photo to Cloudinary.",
+        description: "Failed to upload photo. Please try again.",
         variant: "destructive",
       });
     } finally {
@@ -219,7 +225,7 @@ export default function PhotoUpload() {
 
           <Button
             type="submit"
-            disabled={mutation.isPending || uploading || !form.watch("cloudinaryUrl")}
+            disabled={mutation.isPending || uploading || !form.watch("cloudinary_url")}
             className="w-full"
             data-testid="button-submit-photo"
           >

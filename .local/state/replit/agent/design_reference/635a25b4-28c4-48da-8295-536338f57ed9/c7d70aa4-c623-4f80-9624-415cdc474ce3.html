@@ -1,0 +1,812 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SD CREATION - Bengali Wedding Photography | Professional Wedding Photographer</title>
+    <meta name="description" content="SD CREATION specializes in Bengali wedding photography. Capture your special moments with our professional wedding photography services.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&family=Dancing+Script:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                borderRadius: {
+                    lg: "var(--radius)",
+                    md: "calc(var(--radius) - 2px)",
+                    sm: "calc(var(--radius) - 4px)",
+                },
+                colors: {
+                    background: "var(--background)",
+                    foreground: "var(--foreground)",
+                    card: {
+                        DEFAULT: "var(--card)",
+                        foreground: "var(--card-foreground)",
+                    },
+                    primary: {
+                        DEFAULT: "var(--primary)",
+                        foreground: "var(--primary-foreground)",
+                    },
+                    secondary: {
+                        DEFAULT: "var(--secondary)",
+                        foreground: "var(--secondary-foreground)",
+                    },
+                    muted: {
+                        DEFAULT: "var(--muted)",
+                        foreground: "var(--muted-foreground)",
+                    },
+                    accent: {
+                        DEFAULT: "var(--accent)",
+                        foreground: "var(--accent-foreground)",
+                    },
+                    destructive: {
+                        DEFAULT: "var(--destructive)",
+                        foreground: "var(--destructive-foreground)",
+                    },
+                    border: "var(--border)",
+                    input: "var(--input)",
+                    ring: "var(--ring)",
+                },
+                fontFamily: {
+                    playfair: ['Playfair Display', 'serif'],
+                    inter: ['Inter', 'sans-serif'],
+                    dancing: ['Dancing Script', 'cursive'],
+                }
+            },
+        }
+    };
+    </script>
+    
+    <style>
+        :root {
+            --background: hsl(33 100% 97%);
+            --foreground: hsl(222 84% 5%);
+            --card: hsl(0 0% 100%);
+            --card-foreground: hsl(222 84% 5%);
+            --primary: hsl(346 74% 33%);
+            --primary-foreground: hsl(0 0% 100%);
+            --secondary: hsl(43 89% 48%);
+            --secondary-foreground: hsl(34 100% 8%);
+            --muted: hsl(33 50% 95%);
+            --muted-foreground: hsl(215 16% 47%);
+            --accent: hsl(43 74% 66%);
+            --accent-foreground: hsl(34 100% 8%);
+            --destructive: hsl(0 62% 50%);
+            --destructive-foreground: hsl(0 0% 100%);
+            --border: hsl(43 30% 85%);
+            --input: hsl(43 30% 85%);
+            --ring: hsl(346 74% 33%);
+            --radius: 0.75rem;
+        }
+        
+        .dark {
+            --background: hsl(20 14% 7%);
+            --foreground: hsl(0 0% 95%);
+            --card: hsl(20 10% 12%);
+            --card-foreground: hsl(0 0% 95%);
+            --primary: hsl(346 74% 45%);
+            --primary-foreground: hsl(0 0% 100%);
+            --secondary: hsl(43 89% 38%);
+            --secondary-foreground: hsl(0 0% 100%);
+            --muted: hsl(0 0% 15%);
+            --muted-foreground: hsl(240 5% 64%);
+            --accent: hsl(43 74% 56%);
+            --accent-foreground: hsl(0 0% 100%);
+            --destructive: hsl(0 62% 50%);
+            --destructive-foreground: hsl(0 0% 100%);
+            --border: hsl(240 3% 25%);
+            --input: hsl(240 3% 25%);
+            --ring: hsl(346 74% 45%);
+        }
+
+        .bengali-pattern {
+            background-image: 
+                radial-gradient(circle at 25% 25%, hsl(43 89% 48% / 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, hsl(346 74% 33% / 0.1) 0%, transparent 50%);
+        }
+
+        .lightbox-overlay {
+            backdrop-filter: blur(8px);
+            background: rgba(0, 0, 0, 0.9);
+        }
+
+        .hover-lift {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 25px -5px rgba(139, 21, 56, 0.1), 0 10px 10px -5px rgba(139, 21, 56, 0.04);
+        }
+
+        .gallery-image {
+            transition: transform 0.4s ease, filter 0.4s ease;
+        }
+
+        .gallery-image:hover {
+            transform: scale(1.05);
+            filter: brightness(1.1) saturate(1.2);
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .admin-panel {
+            display: none;
+        }
+
+        .admin-panel.active {
+            display: block;
+        }
+    </style>
+</head>
+<body class="bg-background text-foreground font-inter">
+    <!-- @COMPONENT: Navigation [responsive navbar with brand and admin toggle] -->
+    <nav class="bg-card shadow-lg border-b border-border sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-3">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-12 h-12 bg-primary rounded-full flex items-center justify-center">
+                        <i class="fas fa-camera text-primary-foreground text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-2xl font-bold font-playfair text-primary">SD CREATION</h1>
+                        <p class="text-sm text-muted-foreground">Bengali Wedding Photography</p>
+                    </div>
+                </div>
+                <button id="adminToggle" class="text-muted-foreground hover:text-primary transition-colors">
+                    <i class="fas fa-cog text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+    <!-- @END_COMPONENT: Navigation -->
+
+    <!-- @COMPONENT: PublicView [main visitor interface] -->
+    <div id="publicView">
+        <!-- @COMPONENT: HeroBanner [promotional banner section with CTA buttons] -->
+        <section class="relative overflow-hidden">
+            <div class="bengali-pattern">
+                <!-- Promotional banner uploaded by photographer -->
+                <!-- A luxurious Bengali wedding ceremony setup with red and gold decorations -->
+                <div class="relative h-96 lg:h-[500px] bg-cover bg-center" style="background-image: linear-gradient(rgba(139, 21, 56, 0.3), rgba(139, 21, 56, 0.3)), url('https://images.unsplash.com/photo-1606800052052-a08af7148866?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&h=800');">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="text-center text-white px-4">
+                            <h2 class="text-4xl lg:text-6xl font-bold font-playfair mb-4 drop-shadow-lg">
+                                Capture Your Special Moments
+                            </h2>
+                            <p class="text-xl lg:text-2xl mb-8 font-dancing drop-shadow-md">
+                                Professional Bengali Wedding Photography
+                            </p>
+                            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                                <a href="https://wa.me/918509969881?text=Hi%20SD%20Creation,%20I%20saw%20your%20website%20and%20I%20am%20very%20much%20interested%20in%20your%20photography." 
+                                   class="bg-secondary hover:bg-secondary/90 text-secondary-foreground px-8 py-3 rounded-lg font-semibold transition-colors hover-lift inline-flex items-center gap-2">
+                                    <i class="fab fa-whatsapp"></i>
+                                    Book Now
+                                </a>
+                                <a href="https://wa.me/918013607920?text=Hi%20SD%20Creation,%20I%20saw%20your%20website%20and%20I%20am%20very%20much%20interested%20in%20your%20photography." 
+                                   class="bg-transparent border-2 border-white text-white hover:bg-white hover:text-primary px-8 py-3 rounded-lg font-semibold transition-colors hover-lift inline-flex items-center gap-2">
+                                    <i class="fas fa-phone"></i>
+                                    Contact Now
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- @END_COMPONENT: HeroBanner -->
+
+        <!-- @COMPONENT: OffersSection [promotional offers and packages] -->
+        <section class="py-16 bg-muted">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl lg:text-4xl font-bold font-playfair text-primary mb-4">Special Offers</h2>
+                    <div class="w-24 h-1 bg-secondary mx-auto"></div>
+                </div>
+                
+                <!-- Promotional poster upload area (admin managed) -->
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-card rounded-lg overflow-hidden shadow-lg hover-lift">
+                        <!-- A professional wedding photography offer poster -->
+                        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400" 
+                             alt="Wedding Package Offer" class="w-full h-48 object-cover" data-mock="true">
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-2" data-mock="true">Complete Wedding Package</h3>
+                            <p class="text-muted-foreground mb-4" data-mock="true">Pre-wedding + Wedding + Reception photography with premium editing</p>
+                            <div class="text-primary font-bold text-lg" data-mock="true">Starting from ₹25,000</div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-card rounded-lg overflow-hidden shadow-lg hover-lift">
+                        <!-- A Bengali pre-wedding photoshoot offer -->
+                        <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400" 
+                             alt="Pre-Wedding Package" class="w-full h-48 object-cover" data-mock="true">
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-2" data-mock="true">Pre-Wedding Special</h3>
+                            <p class="text-muted-foreground mb-4" data-mock="true">Beautiful outdoor and studio pre-wedding photography sessions</p>
+                            <div class="text-primary font-bold text-lg" data-mock="true">Starting from ₹8,000</div>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-card rounded-lg overflow-hidden shadow-lg hover-lift">
+                        <!-- Traditional Bengali wedding rituals photography -->
+                        <img src="https://pixabay.com/get/ga6f12ee3b4e3de088f91ffdb48dded0e4a4836f5e779a703b268aaeb5d9922ae3d1d7da15f4d109748fdab0f3209d40906a3e3fc27e763dc98c07a38a94f8970_1280.jpg" 
+                             alt="Traditional Rituals Package" class="w-full h-48 object-cover" data-mock="true">
+                        <div class="p-6">
+                            <h3 class="text-xl font-semibold mb-2" data-mock="true">Traditional Rituals</h3>
+                            <p class="text-muted-foreground mb-4" data-mock="true">Haldi, Mehendi, and all Bengali wedding rituals covered</p>
+                            <div class="text-primary font-bold text-lg" data-mock="true">Starting from ₹12,000</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- @END_COMPONENT: OffersSection -->
+
+        <!-- @COMPONENT: GallerySection [category-wise photo gallery] -->
+        <section class="py-16">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl lg:text-4xl font-bold font-playfair text-primary mb-4">Our Gallery</h2>
+                    <div class="w-24 h-1 bg-secondary mx-auto mb-8"></div>
+                    
+                    <!-- Category Filter Tabs -->
+                    <div class="flex flex-wrap justify-center gap-4 mb-8">
+                        <button class="category-btn active bg-primary text-primary-foreground px-6 py-2 rounded-full font-medium transition-colors" data-category="all">
+                            All
+                        </button>
+                        <button class="category-btn bg-muted text-muted-foreground hover:bg-primary hover:text-primary-foreground px-6 py-2 rounded-full font-medium transition-colors" data-category="pre-wedding">
+                            Pre-Wedding
+                        </button>
+                        <button class="category-btn bg-muted text-muted-foreground hover:bg-primary hover:text-primary-foreground px-6 py-2 rounded-full font-medium transition-colors" data-category="wedding">
+                            Wedding
+                        </button>
+                        <button class="category-btn bg-muted text-muted-foreground hover:bg-primary hover:text-primary-foreground px-6 py-2 rounded-full font-medium transition-colors" data-category="reception">
+                            Reception
+                        </button>
+                        <button class="category-btn bg-muted text-muted-foreground hover:bg-primary hover:text-primary-foreground px-6 py-2 rounded-full font-medium transition-colors" data-category="haldi">
+                            Haldi
+                        </button>
+                        <button class="category-btn bg-muted text-muted-foreground hover:bg-primary hover:text-primary-foreground px-6 py-2 rounded-full font-medium transition-colors" data-category="mehendi">
+                            Mehendi
+                        </button>
+                        <button class="category-btn bg-muted text-muted-foreground hover:bg-primary hover:text-primary-foreground px-6 py-2 rounded-full font-medium transition-colors" data-category="other">
+                            Other
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Photo Grid -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="photoGrid">
+                    <!-- @MAP: photos.map(photo => ( -->
+                    
+                    <!-- Pre-Wedding Photos -->
+                    <!-- Beautiful Bengali couple in traditional attire for pre-wedding shoot -->
+                    <div class="gallery-item cursor-pointer overflow-hidden rounded-lg shadow-lg bg-card" data-category="pre-wedding" data-index="0">
+                        <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" 
+                             alt="Pre-wedding photography" class="w-full h-64 object-cover gallery-image" loading="lazy">
+                    </div>
+                    
+                    <!-- Bengali wedding couple in outdoor location -->
+                    <div class="gallery-item cursor-pointer overflow-hidden rounded-lg shadow-lg bg-card" data-category="pre-wedding" data-index="1">
+                        <img src="https://images.unsplash.com/photo-1606216794074-735e91aa2c92?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" 
+                             alt="Outdoor pre-wedding session" class="w-full h-64 object-cover gallery-image" loading="lazy">
+                    </div>
+
+                    <!-- Wedding Ceremony Photos -->
+                    <!-- Traditional Bengali wedding ceremony with red and gold decorations -->
+                    <div class="gallery-item cursor-pointer overflow-hidden rounded-lg shadow-lg bg-card" data-category="wedding" data-index="2">
+                        <img src="https://images.unsplash.com/photo-1606800052052-a08af7148866?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" 
+                             alt="Bengali wedding ceremony" class="w-full h-64 object-cover gallery-image" loading="lazy">
+                    </div>
+                    
+                    <!-- Bengali bride in traditional red wedding saree -->
+                    <div class="gallery-item cursor-pointer overflow-hidden rounded-lg shadow-lg bg-card" data-category="wedding" data-index="3">
+                        <img src="https://pixabay.com/get/g4485780bb4ac1e0ae67ce9a656133dcacf88a4e403732dfa94ba3ccc3c85d160688765276da9b15c9df57ca692c2a8e324fd61dc07606a7ede775a2598f3674d_1280.jpg" 
+                             alt="Bengali bride portrait" class="w-full h-64 object-cover gallery-image" loading="lazy">
+                    </div>
+
+                    <!-- Bengali wedding mandap with traditional decorations -->
+                    <div class="gallery-item cursor-pointer overflow-hidden rounded-lg shadow-lg bg-card" data-category="wedding" data-index="4">
+                        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" 
+                             alt="Wedding mandap decoration" class="w-full h-64 object-cover gallery-image" loading="lazy">
+                    </div>
+
+                    <!-- Reception Photos -->
+                    <!-- Bengali wedding reception with elegant decorations -->
+                    <div class="gallery-item cursor-pointer overflow-hidden rounded-lg shadow-lg bg-card" data-category="reception" data-index="5">
+                        <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" 
+                             alt="Wedding reception venue" class="w-full h-64 object-cover gallery-image" loading="lazy">
+                    </div>
+
+                    <!-- Haldi Ceremony Photos -->
+                    <!-- Traditional haldi ceremony with turmeric decorations -->
+                    <div class="gallery-item cursor-pointer overflow-hidden rounded-lg shadow-lg bg-card" data-category="haldi" data-index="6">
+                        <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" 
+                             alt="Haldi ceremony photography" class="w-full h-64 object-cover gallery-image" loading="lazy">
+                    </div>
+
+                    <!-- Mehendi Ceremony Photos -->
+                    <!-- Beautiful mehendi designs and ceremony decorations -->
+                    <div class="gallery-item cursor-pointer overflow-hidden rounded-lg shadow-lg bg-card" data-category="mehendi" data-index="7">
+                        <img src="https://images.unsplash.com/photo-1469371670807-013ccf25f16a?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" 
+                             alt="Mehendi ceremony celebration" class="w-full h-64 object-cover gallery-image" loading="lazy">
+                    </div>
+
+                    <!-- Other Category -->
+                    <!-- Couple portraits and candid wedding moments -->
+                    <div class="gallery-item cursor-pointer overflow-hidden rounded-lg shadow-lg bg-card" data-category="other" data-index="8">
+                        <img src="https://pixabay.com/get/gbf8bd88ba046d328ca49c9a542b019b507685ac56574453c7ce889b61766daf2c4cc5e6619d24995a5f278cee92bfd495dfe2c29757dff922c1dd82c46dbe5c7_1280.jpg" 
+                             alt="Candid wedding moments" class="w-full h-64 object-cover gallery-image" loading="lazy">
+                    </div>
+
+                    <!-- Wedding party group photo -->
+                    <div class="gallery-item cursor-pointer overflow-hidden rounded-lg shadow-lg bg-card" data-category="other" data-index="9">
+                        <img src="https://images.unsplash.com/photo-1460978812857-470ed1c77af0?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=300" 
+                             alt="Wedding party photography" class="w-full h-64 object-cover gallery-image" loading="lazy">
+                    </div>
+
+                    <!-- Family portraits during wedding -->
+                    <div class="gallery-item cursor-pointer overflow-hidden rounded-lg shadow-lg bg-card" data-category="other" data-index="10">
+                        <img src="https://pixabay.com/get/g2e9fbcc79200740af8023a3afbe475630ba1c2ad6f19381816aba9ff61ed2cf367a8310f26c1833742f64a1bb94f29ca36fef6fc2447c743a3768df3f1f6ab91_1280.jpg" 
+                             alt="Family wedding portraits" class="w-full h-64 object-cover gallery-image" loading="lazy">
+                    </div>
+
+                    <!-- Wedding rings and details -->
+                    <div class="gallery-item cursor-pointer overflow-hidden rounded-lg shadow-lg bg-card" data-category="other" data-index="11">
+                        <img src="https://pixabay.com/get/g05953e06236887f58e026618ab533ca2d3a7508b75654c3d170cd59d8f32fbbec543e8e6db80259297e3379f71190cc6178170ede29ddc5aa39dbd1a64034097_1280.jpg" 
+                             alt="Wedding detail photography" class="w-full h-64 object-cover gallery-image" loading="lazy">
+                    </div>
+                    
+                    <!-- @END_MAP )) -->
+                </div>
+            </div>
+        </section>
+        <!-- @END_COMPONENT: GallerySection -->
+
+        <!-- @COMPONENT: ContactSection [contact information and CTA] -->
+        <section class="py-16 bg-primary text-primary-foreground">
+            <div class="container mx-auto px-4 text-center">
+                <h2 class="text-3xl lg:text-4xl font-bold font-playfair mb-8">Ready to Capture Your Special Day?</h2>
+                <p class="text-xl mb-8 opacity-90">Let's discuss your wedding photography needs and create beautiful memories together.</p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center mb-8">
+                    <a href="https://wa.me/918509969881?text=Hi%20SD%20Creation,%20I%20saw%20your%20website%20and%20I%20am%20very%20much%20interested%20in%20your%20photography." 
+                       class="bg-secondary hover:bg-secondary/90 text-secondary-foreground px-8 py-3 rounded-lg font-semibold transition-colors hover-lift inline-flex items-center gap-2">
+                        <i class="fab fa-whatsapp"></i>
+                        WhatsApp: 8509969881
+                    </a>
+                    <a href="https://wa.me/918013607920?text=Hi%20SD%20Creation,%20I%20saw%20your%20website%20and%20I%20am%20very%20much%20interested%20in%20your%20photography." 
+                       class="bg-transparent border-2 border-white text-white hover:bg-white hover:text-primary px-8 py-3 rounded-lg font-semibold transition-colors hover-lift inline-flex items-center gap-2">
+                        <i class="fab fa-whatsapp"></i>
+                        WhatsApp: 8013607920
+                    </a>
+                </div>
+            </div>
+        </section>
+        <!-- @END_COMPONENT: ContactSection -->
+    </div>
+    <!-- @END_COMPONENT: PublicView -->
+
+    <!-- @COMPONENT: AdminPanel [photographer dashboard for content management] -->
+    <div id="adminPanel" class="admin-panel">
+        <!-- @COMPONENT: AdminAuth [login form] -->
+        <div id="adminAuth" class="min-h-screen flex items-center justify-center bg-muted py-12 px-4 sm:px-6 lg:px-8">
+            <div class="max-w-md w-full space-y-8">
+                <div class="text-center">
+                    <h2 class="text-3xl font-bold font-playfair text-primary">Admin Login</h2>
+                    <p class="mt-2 text-muted-foreground">Sign in to manage your photography portfolio</p>
+                </div>
+                <form class="mt-8 space-y-6 bg-card p-8 rounded-lg shadow-lg" id="loginForm">
+                    <div>
+                        <label for="email" class="block text-sm font-medium text-foreground">Email</label>
+                        <input id="email" name="email" type="email" required 
+                               class="mt-1 appearance-none relative block w-full px-3 py-2 border border-border placeholder-muted-foreground text-foreground rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" 
+                               placeholder="Enter your email" data-mock="true">
+                    </div>
+                    <div>
+                        <label for="password" class="block text-sm font-medium text-foreground">Password</label>
+                        <input id="password" name="password" type="password" required 
+                               class="mt-1 appearance-none relative block w-full px-3 py-2 border border-border placeholder-muted-foreground text-foreground rounded-md focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent" 
+                               placeholder="Enter your password" data-mock="true">
+                    </div>
+                    <button type="submit" 
+                            class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-primary-foreground bg-primary hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary transition-colors"
+                            data-event="click:handleLogin">
+                        Sign In
+                    </button>
+                </form>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: AdminAuth -->
+
+        <!-- @COMPONENT: AdminDashboard [content management interface] -->
+        <div id="adminDashboard" class="hidden min-h-screen bg-muted">
+            <div class="bg-card shadow-sm border-b border-border">
+                <div class="container mx-auto px-4 py-4">
+                    <div class="flex items-center justify-between">
+                        <h1 class="text-2xl font-bold font-playfair text-primary">Admin Dashboard</h1>
+                        <div class="flex items-center gap-4">
+                            <span class="text-muted-foreground" data-bind="admin.name" data-mock="true">Admin User</span>
+                            <button id="logoutBtn" class="text-destructive hover:text-destructive/80 transition-colors">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="container mx-auto px-4 py-8">
+                <div class="grid lg:grid-cols-2 gap-8">
+                    <!-- Photo Management -->
+                    <div class="bg-card rounded-lg shadow-lg p-6">
+                        <h2 class="text-xl font-semibold mb-4 flex items-center gap-2">
+                            <i class="fas fa-images text-primary"></i>
+                            Photo Management
+                        </h2>
+                        
+                        <!-- Upload New Photo -->
+                        <div class="mb-6 p-4 border-2 border-dashed border-border rounded-lg">
+                            <div class="text-center">
+                                <i class="fas fa-cloud-upload-alt text-4xl text-muted-foreground mb-4"></i>
+                                <h3 class="text-lg font-medium mb-2">Upload New Photo</h3>
+                                <input type="file" id="photoUpload" accept="image/*" class="hidden" data-implementation="Connect to Cloudinary upload">
+                                <label for="photoUpload" class="cursor-pointer bg-primary text-primary-foreground px-4 py-2 rounded-lg hover:bg-primary/90 transition-colors">
+                                    Choose File
+                                </label>
+                                <p class="text-sm text-muted-foreground mt-2">Supports JPG, PNG, WebP</p>
+                            </div>
+                            
+                            <!-- Photo Details Form -->
+                            <div class="mt-4 space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium mb-1">Category</label>
+                                    <select class="w-full px-3 py-2 border border-border rounded-md focus:ring-2 focus:ring-primary focus:border-transparent" data-mock="true">
+                                        <option>Pre-Wedding</option>
+                                        <option>Wedding</option>
+                                        <option>Reception</option>
+                                        <option>Haldi</option>
+                                        <option>Mehendi</option>
+                                        <option>Other</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-1">Title</label>
+                                    <input type="text" placeholder="Photo title" class="w-full px-3 py-2 border border-border rounded-md focus:ring-2 focus:ring-primary focus:border-transparent" data-mock="true">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-1">Tags</label>
+                                    <input type="text" placeholder="wedding, bengali, traditional (comma separated)" class="w-full px-3 py-2 border border-border rounded-md focus:ring-2 focus:ring-primary focus:border-transparent" data-mock="true">
+                                </div>
+                                <button class="w-full bg-secondary text-secondary-foreground py-2 rounded-lg hover:bg-secondary/90 transition-colors" data-event="click:handlePhotoUpload">
+                                    Upload Photo
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Existing Photos Management -->
+                        <div>
+                            <h3 class="text-lg font-medium mb-4">Manage Existing Photos</h3>
+                            <div class="space-y-3 max-h-96 overflow-y-auto">
+                                <!-- @MAP: adminPhotos.map(photo => ( -->
+                                <div class="flex items-center gap-3 p-3 border border-border rounded-lg" data-mock="true">
+                                    <img src="https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=80&h=60" 
+                                         alt="Gallery photo thumbnail" class="w-16 h-12 object-cover rounded">
+                                    <div class="flex-1">
+                                        <p class="font-medium" data-bind="photo.title">Pre-wedding Session</p>
+                                        <p class="text-sm text-muted-foreground" data-bind="photo.category">Pre-Wedding</p>
+                                    </div>
+                                    <div class="flex gap-2">
+                                        <button class="text-primary hover:text-primary/80" data-event="click:editPhoto">
+                                            <i class="fas fa-edit"></i>
+                                        </button>
+                                        <button class="text-destructive hover:text-destructive/80" data-event="click:deletePhoto">
+                                            <i class="fas fa-trash"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                                <!-- @END_MAP )) -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Banner/Poster Management -->
+                    <div class="bg-card rounded-lg shadow-lg p-6">
+                        <h2 class="text-xl font-semibold mb-4 flex items-center gap-2">
+                            <i class="fas fa-image text-primary"></i>
+                            Banner & Offers Management
+                        </h2>
+                        
+                        <!-- Upload Banner -->
+                        <div class="mb-6 p-4 border-2 border-dashed border-border rounded-lg">
+                            <div class="text-center">
+                                <i class="fas fa-file-image text-4xl text-muted-foreground mb-4"></i>
+                                <h3 class="text-lg font-medium mb-2">Upload Promotional Banner</h3>
+                                <input type="file" id="bannerUpload" accept="image/*" class="hidden" data-implementation="Connect to Cloudinary upload">
+                                <label for="bannerUpload" class="cursor-pointer bg-primary text-primary-foreground px-4 py-2 rounded-lg hover:bg-primary/90 transition-colors">
+                                    Choose Banner
+                                </label>
+                                <p class="text-sm text-muted-foreground mt-2">Recommended: 1920x800px</p>
+                            </div>
+                            
+                            <div class="mt-4 space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium mb-1">Banner Title</label>
+                                    <input type="text" placeholder="Special wedding package offer" class="w-full px-3 py-2 border border-border rounded-md focus:ring-2 focus:ring-primary focus:border-transparent" data-mock="true">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-1">Description</label>
+                                    <textarea placeholder="Describe your offer or promotion" class="w-full px-3 py-2 border border-border rounded-md focus:ring-2 focus:ring-primary focus:border-transparent h-20" data-mock="true"></textarea>
+                                </div>
+                                <button class="w-full bg-secondary text-secondary-foreground py-2 rounded-lg hover:bg-secondary/90 transition-colors" data-event="click:handleBannerUpload">
+                                    Update Banner
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Offer Cards Management -->
+                        <div>
+                            <h3 class="text-lg font-medium mb-4">Manage Offer Cards</h3>
+                            <div class="space-y-3">
+                                <!-- @MAP: offerCards.map(offer => ( -->
+                                <div class="p-4 border border-border rounded-lg" data-mock="true">
+                                    <div class="flex items-start gap-3">
+                                        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?ixlib=rb-4.0.3&auto=format&fit=crop&w=80&h=60" 
+                                             alt="Offer card thumbnail" class="w-16 h-12 object-cover rounded">
+                                        <div class="flex-1">
+                                            <h4 class="font-medium" data-bind="offer.title">Complete Wedding Package</h4>
+                                            <p class="text-sm text-muted-foreground mb-2" data-bind="offer.description">Pre-wedding + Wedding + Reception</p>
+                                            <p class="text-primary font-semibold" data-bind="offer.price">₹25,000</p>
+                                        </div>
+                                        <div class="flex gap-2">
+                                            <button class="text-primary hover:text-primary/80" data-event="click:editOffer">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="text-destructive hover:text-destructive/80" data-event="click:deleteOffer">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <!-- @END_MAP )) -->
+                                
+                                <button class="w-full border-2 border-dashed border-border text-muted-foreground hover:border-primary hover:text-primary py-3 rounded-lg transition-colors" data-event="click:addNewOffer">
+                                    <i class="fas fa-plus mr-2"></i>
+                                    Add New Offer Card
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Statistics Dashboard -->
+                <div class="mt-8 bg-card rounded-lg shadow-lg p-6">
+                    <h2 class="text-xl font-semibold mb-6 flex items-center gap-2">
+                        <i class="fas fa-chart-bar text-primary"></i>
+                        Portfolio Statistics
+                    </h2>
+                    
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-primary" data-bind="stats.totalPhotos" data-mock="true">48</div>
+                            <div class="text-muted-foreground">Total Photos</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-secondary" data-bind="stats.categories" data-mock="true">6</div>
+                            <div class="text-muted-foreground">Categories</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-accent" data-bind="stats.offers" data-mock="true">3</div>
+                            <div class="text-muted-foreground">Active Offers</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-primary" data-bind="stats.views" data-mock="true">1,247</div>
+                            <div class="text-muted-foreground">Gallery Views</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: AdminDashboard -->
+    </div>
+    <!-- @END_COMPONENT: AdminPanel -->
+
+    <!-- @COMPONENT: LightboxModal [photo viewing modal with navigation] -->
+    <div id="lightboxModal" class="fixed inset-0 z-50 hidden">
+        <div class="lightbox-overlay absolute inset-0" id="lightboxOverlay"></div>
+        <div class="relative h-full flex items-center justify-center p-4">
+            <!-- Navigation Buttons -->
+            <button id="prevBtn" class="absolute left-4 top-1/2 transform -translate-y-1/2 bg-black/50 text-white p-3 rounded-full hover:bg-black/70 transition-colors z-10">
+                <i class="fas fa-chevron-left text-xl"></i>
+            </button>
+            <button id="nextBtn" class="absolute right-4 top-1/2 transform -translate-y-1/2 bg-black/50 text-white p-3 rounded-full hover:bg-black/70 transition-colors z-10">
+                <i class="fas fa-chevron-right text-xl"></i>
+            </button>
+            
+            <!-- Close Button -->
+            <button id="closeBtn" class="absolute top-4 right-4 bg-black/50 text-white p-3 rounded-full hover:bg-black/70 transition-colors z-10">
+                <i class="fas fa-times text-xl"></i>
+            </button>
+            
+            <!-- Image Container -->
+            <div class="max-w-5xl max-h-full">
+                <img id="lightboxImage" src="" alt="" class="max-w-full max-h-full object-contain">
+            </div>
+            
+            <!-- Image Info -->
+            <div class="absolute bottom-4 left-1/2 transform -translate-x-1/2 bg-black/70 text-white px-4 py-2 rounded-lg">
+                <div id="imageCounter" class="text-center text-sm" data-mock="true">1 / 12</div>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: LightboxModal -->
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/918509969881?text=Hi%20SD%20Creation,%20I%20saw%20your%20website%20and%20I%20am%20very%20much%20interested%20in%20your%20photography." 
+       class="whatsapp-float bg-green-500 text-white p-4 rounded-full shadow-lg hover:bg-green-600 transition-colors">
+        <i class="fab fa-whatsapp text-2xl"></i>
+    </a>
+
+    <script>
+        // TODO: Implement business logic, API calls, and state management
+        
+        (() => {
+            // Gallery filtering functionality
+            const categoryButtons = document.querySelectorAll('.category-btn');
+            const galleryItems = document.querySelectorAll('.gallery-item');
+            
+            categoryButtons.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const category = btn.dataset.category;
+                    
+                    // Update active button
+                    categoryButtons.forEach(b => {
+                        b.classList.remove('active', 'bg-primary', 'text-primary-foreground');
+                        b.classList.add('bg-muted', 'text-muted-foreground');
+                    });
+                    btn.classList.add('active', 'bg-primary', 'text-primary-foreground');
+                    btn.classList.remove('bg-muted', 'text-muted-foreground');
+                    
+                    // Filter gallery items
+                    galleryItems.forEach(item => {
+                        if (category === 'all' || item.dataset.category === category) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+            
+            // Lightbox functionality
+            const lightboxModal = document.getElementById('lightboxModal');
+            const lightboxImage = document.getElementById('lightboxImage');
+            const lightboxOverlay = document.getElementById('lightboxOverlay');
+            const closeBtn = document.getElementById('closeBtn');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const imageCounter = document.getElementById('imageCounter');
+            
+            let currentImageIndex = 0;
+            const images = [
+                'https://images.unsplash.com/photo-1578662996442-48f60103fc96?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=800',
+                'https://images.unsplash.com/photo-1606216794074-735e91aa2c92?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=800',
+                'https://images.unsplash.com/photo-1606800052052-a08af7148866?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=800',
+                'https://images.unsplash.com/photo-1594736797933-d0f06ba57c1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=800',
+                'https://images.unsplash.com/photo-1519741497674-611481863552?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=800',
+                'https://images.unsplash.com/photo-1511795409834-ef04bbd61622?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=800',
+                'https://images.unsplash.com/photo-1583939003579-730e3918a45a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=800',
+                'https://images.unsplash.com/photo-1469371670807-013ccf25f16a?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=800',
+                'https://images.unsplash.com/photo-1465495976277-4387d4b0e4a6?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=800',
+                'https://images.unsplash.com/photo-1460978812857-470ed1c77af0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=800',
+                'https://images.unsplash.com/photo-1605164662549-03898c8a0463?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=800',
+                'https://images.unsplash.com/photo-1520432734220-54b5f7b4462b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&h=800'
+            ];
+            
+            function openLightbox(index) {
+                currentImageIndex = index;
+                lightboxImage.src = images[index];
+                imageCounter.textContent = `${index + 1} / ${images.length}`;
+                lightboxModal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            }
+            
+            function closeLightbox() {
+                lightboxModal.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            }
+            
+            function showPrevImage() {
+                currentImageIndex = (currentImageIndex - 1 + images.length) % images.length;
+                openLightbox(currentImageIndex);
+            }
+            
+            function showNextImage() {
+                currentImageIndex = (currentImageIndex + 1) % images.length;
+                openLightbox(currentImageIndex);
+            }
+            
+            // Event listeners for gallery items
+            galleryItems.forEach((item, index) => {
+                item.addEventListener('click', () => openLightbox(index));
+            });
+            
+            // Event listeners for lightbox controls
+            closeBtn.addEventListener('click', closeLightbox);
+            lightboxOverlay.addEventListener('click', closeLightbox);
+            prevBtn.addEventListener('click', showPrevImage);
+            nextBtn.addEventListener('click', showNextImage);
+            
+            // Keyboard navigation
+            document.addEventListener('keydown', (e) => {
+                if (!lightboxModal.classList.contains('hidden')) {
+                    switch(e.key) {
+                        case 'Escape':
+                            closeLightbox();
+                            break;
+                        case 'ArrowLeft':
+                            showPrevImage();
+                            break;
+                        case 'ArrowRight':
+                            showNextImage();
+                            break;
+                    }
+                }
+            });
+            
+            // Admin panel functionality
+            const adminToggle = document.getElementById('adminToggle');
+            const publicView = document.getElementById('publicView');
+            const adminPanel = document.getElementById('adminPanel');
+            const adminAuth = document.getElementById('adminAuth');
+            const adminDashboard = document.getElementById('adminDashboard');
+            const loginForm = document.getElementById('loginForm');
+            const logoutBtn = document.getElementById('logoutBtn');
+            
+            adminToggle.addEventListener('click', () => {
+                publicView.style.display = 'none';
+                adminPanel.classList.add('active');
+            });
+            
+            loginForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                // TODO: Implement actual authentication with Supabase
+                adminAuth.classList.add('hidden');
+                adminDashboard.classList.remove('hidden');
+            });
+            
+            logoutBtn.addEventListener('click', () => {
+                adminAuth.classList.remove('hidden');
+                adminDashboard.classList.add('hidden');
+                adminPanel.classList.remove('active');
+                publicView.style.display = 'block';
+            });
+            
+            // File upload handlers (placeholder)
+            document.getElementById('photoUpload')?.addEventListener('change', (e) => {
+                // TODO: Implement Cloudinary upload
+                console.log('Photo upload:', e.target.files[0]);
+            });
+            
+            document.getElementById('bannerUpload')?.addEventListener('change', (e) => {
+                // TODO: Implement banner upload
+                console.log('Banner upload:', e.target.files[0]);
+            });
+        })();
+    </script>
+</body>
+</html>

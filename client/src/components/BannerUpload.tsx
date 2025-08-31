@@ -12,13 +12,14 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Image, Loader2 } from "lucide-react";
+import { supabase } from "@/lib/supabaseClient";
 
 const bannerUploadSchema = z.object({
   title: z.string().min(1, "Title is required"),
   description: z.string().optional(),
-  cloudinaryPublicId: z.string().min(1, "Banner upload is required"),
-  cloudinaryUrl: z.string().min(1, "Banner upload is required"),
-  isActive: z.string().default("true"),
+  image_url: z.string().min(1, "Banner upload is required"),
+  link_url: z.string().optional(),
+  is_active: z.boolean().default(true),
 });
 
 type BannerUploadForm = z.infer<typeof bannerUploadSchema>;
@@ -33,9 +34,9 @@ export default function BannerUpload() {
     defaultValues: {
       title: "",
       description: "",
-      cloudinaryPublicId: "",
-      cloudinaryUrl: "",
-      isActive: "true",
+      image_url: "",
+      link_url: "",
+      is_active: true,
     },
   });
 
@@ -76,22 +77,48 @@ export default function BannerUpload() {
   const handleFileUpload = async (file: File) => {
     setUploading(true);
     try {
-      // In a real implementation, you would upload to Cloudinary here
-      // For now, we'll simulate with a placeholder
-      const cloudinaryUrl = URL.createObjectURL(file);
-      const cloudinaryPublicId = `banners/${Date.now()}_${file.name}`;
+      // Get the current Supabase session
+      const { data: { session } } = await supabase.auth.getSession();
       
-      form.setValue("cloudinaryUrl", cloudinaryUrl);
-      form.setValue("cloudinaryPublicId", cloudinaryPublicId);
+      if (!session?.access_token) {
+        throw new Error('No active session. Please log in again.');
+      }
+      
+      // Create FormData for server-side upload
+      const formData = new FormData();
+      formData.append('file', file);
+      formData.append('folder', 'banners'); // Organize banners in a folder
+      
+      // Upload to our secure server endpoint
+      const response = await fetch('/api/admin/banners/upload', {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${session.access_token}`,
+        },
+        body: formData,
+      });
+      
+      if (!response.ok) {
+        if (response.status === 401) {
+          throw new Error('Session expired. Please log in again.');
+        }
+        throw new Error('Upload failed');
+      }
+      
+      const result = await response.json();
+      
+      // Set form values with Cloudinary data
+      form.setValue("image_url", result.cloudinaryUrl);
       
       toast({
         title: "Success",
-        description: "Banner uploaded to Cloudinary!",
+        description: "Banner uploaded to Cloudinary successfully!",
       });
     } catch (error) {
+      console.error('Upload error:', error);
       toast({
         title: "Error",
-        description: "Failed to upload banner to Cloudinary.",
+        description: error instanceof Error ? error.message : "Failed to upload banner. Please try again.",
         variant: "destructive",
       });
     } finally {
@@ -176,7 +203,7 @@ export default function BannerUpload() {
 
           <Button
             type="submit"
-            disabled={mutation.isPending || uploading || !form.watch("cloudinaryUrl")}
+            disabled={mutation.isPending || uploading || !form.watch("image_url")}
             className="w-full"
             data-testid="button-submit-banner"
           >
